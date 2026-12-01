@@ -217,7 +217,7 @@ chk 'Dark の .shpane は、スクリムの前に不透明の一覧 .shback を�
 notchk 'Light の .shpane の後ろには .shback を置かない' '<div class="shpane" data-theme="light">.*(shback|shbk)' "$prev"
 chk '.shback は不透明の --surface' '^#states \.shback\{[^}]*background:var\(--surface\)' "$prev"
 notchk '.shback・.shrow にガラス（backdrop-filter）・動き（transition・animation）を付けない' '\.(shback|shbk|shrow)[^{]*\{[^}]*(backdrop-filter|transition|animation)' "$prev"
-chk 'Dark の影の見本の下の説明は、ガラスにしない面だけが --line-soft の枠で、上の Dark のモーダルはガラスの枠と影と書く' 'ガラスにしない浮かぶ面（モーダルなど）の分離は 1px の <code>--line-soft</code> の枠が担う（上の Dark のモーダルはガラスの枠と影）' "$prev"
+chk 'Dark の影の見本の下の説明は、ガラスにしない面だけが --line-soft の枠で、上の Dark のモーダルはガラスの枠と影と書く' 'ガラスにしない浮かぶ面の分離は 1px の <code>--line-soft</code> の枠が担う（上の Dark のモーダルはガラスの枠と影）' "$prev"
 chk '--shadow-modal のカード（#stroke）は Light 6% / Dark 40% を残し、Dark のモーダルはガラス（#app-ui の 4）と書く' '<code>--shadow-modal</code><p class="help">Light 0 1px 2px rgb\(0 0 0 / 6%\) ／ Dark 0 1px 2px rgb\(0 0 0 / 40%\).*アプリ UI の Dark のモーダルはガラスの枠と影（<a href="#app-ui-glass">#app-ui の 4</a>）。<code>--shadow-modal</code> の Dark はガラスじゃない浮かぶ面用' "$prev"
 notchk '本文のカード .au-body-g にガラスを付けない（一覧・本文は不透明）' 'class="au-body-g[^"]*au-glass' "$prev"
 chk '本文のカード .au-body-g は不透明の --surface' '#app-ui \.au-body-g\{[^}]*background:var\(--surface\)' "$prev"
