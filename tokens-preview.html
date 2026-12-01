@@ -332,7 +332,7 @@ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 32px rgba(0, 0, 0, 0
 <div class="card"><code tabindex="0" role="region" aria-label="線のトークンの値" style="white-space:nowrap;display:inline-block;max-width:100%;overflow-x:auto">--stroke: 1px solid var(--border)</code><p class="help">入力欄・浮かぶ面（モーダルなど）・ページ区切り。カード・表・サブナビ・バナーには使わない（<a href="#app-ui-surface">面は濃さで分ける</a>）</p></div>
 <div class="card" style="border:1px solid var(--mute)"><code>1px var(--mute)</code><p class="help">強調（チェックボックス外枠など）。以下の枠の見本は、線そのものを見せるための例外</p></div>
 <div class="card" style="border:1px dashed var(--border)"><code>1px dashed</code><p class="help">空状態・ドロップ領域</p></div>
-<div class="card" style="box-shadow:var(--shadow-modal)"><code>--shadow-modal</code><p class="help">Light 0 1px 2px rgb(0 0 0 / 6%) ／ Dark 0 1px 2px rgb(0 0 0 / 40%) — モーダルのみ。カードは影なし（<a href="#st-shadow">Light / Dark 比較</a>）</p></div>
+<div class="card" style="box-shadow:var(--shadow-modal)"><code>--shadow-modal</code><p class="help">Light 0 1px 2px rgb(0 0 0 / 6%) ／ Dark 0 1px 2px rgb(0 0 0 / 40%) — モーダルのみ。カードは影なし（<a href="#st-shadow">Light / Dark 比較</a>）。アプリ UI の Dark のモーダルはガラスの枠と影（<a href="#app-ui-glass">#app-ui の 4</a>）。<code>--shadow-modal</code> の Dark はガラスじゃない浮かぶ面用</p></div>
 </div>
 
 <h3 id="forms">フォーム Forms</h3>
@@ -593,6 +593,10 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
 #states .shpair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:var(--gap-grid)}#states .shpair>*{min-width:0}
 #states .shpane{background:var(--bone);color:var(--ink);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-4)}
 #states .shpane .scrim{padding:var(--s-6) var(--s-3)}
+#states .shbk{position:relative;padding-bottom:var(--s-8)}#states .shbk .scrim{position:relative}
+#states .shback{position:absolute;inset:0;overflow:hidden;border-radius:var(--r-lg);background:var(--surface);padding:0 var(--s-3)}
+#states .shback .shrow{display:flex;justify-content:space-between;padding:var(--s-1) var(--s-2);color:var(--ink);font-size:14px}#states .shback .shrow span{color:var(--mute)}
+#states .shback .shrow.sel{background:var(--row-hover);border-radius:var(--r-md)}
 /* accent-soft 地の文字 */
 #states .soft{display:flex;justify-content:space-between;gap:12px;align-items:baseline;background:var(--accent-soft);color:var(--ink);padding:10px 12px;border-radius:var(--r-md);font-size:14px}
 #states .soft .s-ink{color:var(--ink);font-size:12px}#states .soft .s-mute{color:var(--mute);font-size:12px}
@@ -838,7 +842,7 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
 <h3 id="st-shadow">モーダル影の Light / Dark 比較 Modal shadow <span class="tag">採用</span></h3>
 <div class="shpair">
 <div class="shpane" data-theme="light"><p class="st-h">Light — <code>0 1px 2px rgb(0 0 0 / 6%)</code></p><div class="scrim"><div class="modal" role="group" aria-label="Light のモーダル見本"><header><span style="font-weight:600">プロジェクトを削除</span></header><div class="bd">影はモーダルだけ。</div><footer><button type="button" class="btn sec sm">キャンセル</button><button type="button" class="btn dan sm">削除</button></footer></div></div></div>
-<div class="shpane" data-theme="dark"><p class="st-h">Dark — <code>0 1px 2px rgb(0 0 0 / 40%)</code></p><div class="scrim"><div class="modal" role="group" aria-label="Dark のモーダル見本"><header><span style="font-weight:600">プロジェクトを削除</span></header><div class="bd">影はモーダルだけ。</div><footer><button type="button" class="btn sec sm">キャンセル</button><button type="button" class="btn dan sm">削除</button></footer></div></div></div>
+<div class="shpane" data-theme="dark"><p class="st-h">Dark — <code>inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 32px rgba(0, 0, 0, 0.35)</code></p><div class="shbk"><div class="shback" aria-hidden="true"><div class="shrow">ブランドガイド<span>完了</span></div><div class="shrow sel">サイト改修<span>保留</span></div><div class="shrow">請求処理<span>下書き</span></div><div class="shrow">採用ページ<span>完了</span></div><div class="shrow">価格表の更新<span>保留</span></div><div class="shrow">問い合わせ対応<span>下書き</span></div><div class="shrow">契約書の確認<span>完了</span></div><div class="shrow">在庫の棚卸し<span>保留</span></div><div class="shrow">展示会の準備<span>下書き</span></div><div class="shrow">社内報<span>完了</span></div><div class="shrow">年末の締め処理<span>保留</span></div></div><div class="scrim"><div class="modal" role="group" aria-label="Dark のモーダル見本"><header><span style="font-weight:600">プロジェクトを削除</span></header><div class="bd">ガラスの枠と影。奥の一覧がぼけて見える。</div><footer><button type="button" class="btn sec sm">キャンセル</button><button type="button" class="btn dan sm">削除</button></footer></div></div></div></div>
 </div>
 <p class="help">Dark の背景（<code>--bone</code> <code>#141413</code>）では黒い影はほぼ見えず、浮かぶ面（モーダルなど）の分離は 1px の <code>--line-soft</code> の枠が担う。カードは <code>--surface</code> の濃さで分け、枠線は付けない。</p>
 
