@@ -200,9 +200,15 @@ inau '規定: 屈折・緑がかった暗さ・写真の全体背景をしない
 chk 'ガラス .au-glass: Issue の 5 つの値（角丸は --r-card のまま）' '^#app-ui \.au-glass\{background:rgba\(20, 20, 18, 0\.42\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}' "$prev"
 chk 'ガラスのフォールバック: backdrop-filter がなければ不透明の --surface' '@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{#app-ui \.au-glass\{background:var\(--surface\)\}\}' "$prev"
 chk 'フォールバックの見本 .au-nofx は不透明の --surface・backdrop-filter なし' '#app-ui \.au-glass\.au-nofx\{background:var\(--surface\);-webkit-backdrop-filter:none;backdrop-filter:none\}' "$prev"
-ng6=$(grep -o 'class="au-\(nav\|top\|pop\)-g au-glass' "$prev" | wc -l | tr -d ' ')
-na=$(grep -o 'class="[^"]*au-glass' "$prev" | wc -l | tr -d ' ')
-[ "$ng6" = 6 ] && [ "$na" = 6 ] && ok 'ガラスはナビ・上のバー・ポップオーバーの 3 面だけ（ガラスあり・フォールバックの 2 枚で計 6）' || ng "ガラスの付く面が 3 面×2 枚でない（nav/top/pop: $ng6・全体: $na）"
+# ガラスの数えは #app-ui の見本（$pv）の中だけ。ファイル全体の au-glass は数えない（他の節の .modal などと混ざらないように）
+ng6=$(printf '%s' "$pv" | grep -o 'class="au-\(nav\|top\|pop\)-g au-glass' | wc -l | tr -d ' ')
+na=$(printf '%s' "$pv" | grep -o 'class="[^"]*au-glass' | wc -l | tr -d ' ')
+[ "$ng6" = 6 ] && [ "$na" = 6 ] && ok 'ガラスはナビ・上のバー・ポップオーバーの 3 面だけ（#app-ui の見本の中で、ガラスあり・フォールバックの 2 枚で計 6）' || ng "ガラスの付く面が 3 面×2 枚でない（#app-ui の nav/top/pop: $ng6・#app-ui 全体: $na）"
+notchk '本文の .tbr・.rte-tb はフローティングツールバーではないのでガラスにしない' '(\.tbr|\.rte-tb)[^{]*\{[^}]*backdrop-filter|class="[^"]*(tbr|rte-tb)[^"]*au-glass|class="[^"]*au-glass[^"]*(tbr|rte-tb)' "$prev"
+chk 'Dark の .modal 見本: ガラスの 5 行（角丸は --r-xl のまま・Light の .modal には効かない）' '^html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:rgba\(20, 20, 18, 0\.42\);backdrop-filter:blur\(28px\) saturate\(1\.7\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}$' "$prev"
+chk 'Dark の .modal 見本のフォールバック: backdrop-filter がなければ不透明の --surface' '^@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:var\(--surface\)\}\}$' "$prev"
+chk 'Light の .modal は今のまま（--surface・--line-soft の枠・--r-xl・--shadow-modal）' '^\.modal\{width:100%;max-width:420px;background:var\(--surface\);border:1px solid var\(--line-soft\);border-radius:var\(--r-xl\);box-shadow:var\(--shadow-modal\)\}' "$prev"
+notchk 'Dark の .modal のガラスに動き（transition・animation）を足していない' '\.modal[^{]*\{[^}]*(transition|animation)' "$prev"
 notchk '本文のカード .au-body-g にガラスを付けない（一覧・本文は不透明）' 'class="au-body-g[^"]*au-glass' "$prev"
 chk '本文のカード .au-body-g は不透明の --surface' '#app-ui \.au-body-g\{[^}]*background:var\(--surface\)' "$prev"
 notchk 'ガラスの CSS に動き（transition・animation）を足していない' '\.au-glass[^{]*\{[^}]*(transition|animation)' "$prev"
