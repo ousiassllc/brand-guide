@@ -118,7 +118,7 @@ inpv '#app-ui の見本: 表のセル td は本文 14（--app-body）・行高 1
 inpv '#app-ui の見本: 行の先頭の項目名 .au-it は 15 / 600（--app-item）' '\.au-tbl \.au-it\{font-size:var\(--app-item\);font-weight:600\}'
 inpv '#app-ui の見本: ボタンの字間は 0'                          '#app-ui \.btn\{letter-spacing:0\}'
 nottext '#app-ui の見本の CSS に font-weight:700 がない' "$pv" 'font-weight:700'
-if printf '%s' "$pv" | awk '/<style>/{f=1} f{print}' | grep -v '\.au-glass' | grep -Eq 'border:1px solid|border-bottom:1px solid var\(--border\)'; then ng '#app-ui の見本の CSS に 1px solid の枠線がある（区切りの --line-soft は可）'; else ok '#app-ui の見本の CSS に 1px solid の枠線がない'; fi
+if printf '%s' "$pv" | awk '/<style>/{f=1} f{print}' | grep -v '\.au-glass\|\.au-bg-page' | grep -Eq 'border:1px solid|border-bottom:1px solid var\(--border\)'; then ng '#app-ui の見本の CSS に 1px solid の枠線がある（区切りの --line-soft は可。ガラス .au-glass とページ背景の見本の面 .au-bg-page は枠を持つ見本なので除く）'; else ok '#app-ui の見本の CSS に 1px solid の枠線がない（.au-glass・.au-bg-page を除く）'; fi
 sizes=$(printf '%s' "$pv" | awk '/<style>/{f=1} f&&/<\/style>/{exit} f{print}' | grep -o 'font-size:[0-9.]*px' | sort -u | tr '\n' ' ')
 case "$sizes" in *"font-size:12px"*|*"font-size:28px"*) ng "#app-ui の見本に旧サイズ（12 / 28）がある: $sizes";; *) ok "#app-ui の見本の px 直指定に 12 / 28 がない（段は --app-* で 22 / 16 / 15 / 14 / 13）: $sizes";; esac
 # 使い分け表 .ut は index.html と同じ: 行の区切りは --line-soft（--border は表に使わない）・th は 400 / 13px / --mute（#86）
@@ -244,6 +244,16 @@ done
 r=$(grep '^OK #9c9c9f #262624 ' /tmp/check-app-ui-cr.$$ | awk '{print $4}')
 [ -n "$r" ] && awk -v r="$r" 'BEGIN{exit !(r>=4.5)}' && ok "--mute-on-soft（#9c9c9f）は --row-hover #262624 の上で 4.5:1 以上（$r:1）" || ng "--mute-on-soft が --row-hover の上で 4.5:1 に届かない（$r）"
 rm -f /tmp/check-app-ui-cr.$$
+# (7) #100: ページ背景の見本 .au-bg（Dark の斜めグラデ・Light の --bone・Dark のソリッド --bone）。ガラスの見本 .au-gl より前に置く
+chk '見本 .au-bg-dark の background は Dark の --page と同じ斜めグラデ' '^#app-ui \.au-bg-dark\{height:220px;background:linear-gradient\(165deg, #1c1b19 0%, #141413 45%, #0e0e0e 100%\)\}$' "$prev"
+chk '見本 .au-bg-light の background は Light の --bone #f5f5f4' '^#app-ui \.au-bg-light\{height:140px;background:#f5f5f4\}$' "$prev"
+chk '見本 .au-bg-solid の background は Dark のソリッド --bone #141413' '^#app-ui \.au-bg-solid\{height:140px;background:#141413\}$' "$prev"
+notchk '見本 .au-bg-page・-dark・-light・-solid に transition・animation・backdrop-filter・background-attachment を付けない' '^#app-ui \.au-bg-(page|dark|light|solid)\{[^}]*(transition|animation|backdrop-filter|background-attachment)' "$prev"
+notchk '見本 .au-bg-page・-dark・-light・-solid に #000・#050505 を塗らない' '^#app-ui \.au-bg-(page|dark|light|solid)\{[^}]*#(000|050505)\b' "$prev"
+bg_rule=$(awk '/<h3 id="app-ui-glass">/{f=1} f&&/<p class="rule">/{print NR; exit}' "$prev")
+bg_bg=$(grep -n -m1 '<div class="au-bg">' "$prev" | cut -d: -f1)
+bg_gl=$(grep -n -m1 '<div class="au-gl"' "$prev" | cut -d: -f1)
+if [ -n "$bg_rule" ] && [ -n "$bg_bg" ] && [ -n "$bg_gl" ] && [ "$bg_rule" -lt "$bg_bg" ] && [ "$bg_bg" -lt "$bg_gl" ]; then ok "見本 .au-bg は #app-ui-glass の rule のあと・.au-gl より前（$bg_rule < $bg_bg < $bg_gl）"; else ng "見本 .au-bg の位置が違う（rule: ${bg_rule:-なし}・au-bg: ${bg_bg:-なし}・au-gl: ${bg_gl:-なし}）"; fi
 # スクショ 3 点（1280 ダーク・--mute 4.5:1・backdrop-filter なしのフォールバック）
 for n in glass mute-contrast fallback-no-backdrop-filter; do
   [ -s "$root/docs/pr-evidence/100/bg100-dark-1280-$n.png" ] && ok "docs/pr-evidence/100/bg100-dark-1280-$n.png がある" || ng "docs/pr-evidence/100/bg100-dark-1280-$n.png がない"

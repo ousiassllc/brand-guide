@@ -151,6 +151,22 @@ export function accent(t) { return t.ink; } // 0O 1lI</code></pre></div>
 
 <h3 id="app-ui-glass">ダークのページ背景とガラス Dark page &amp; glass</h3>
 <p class="rule"><strong>ルール：</strong>Dark のページ背景は斜めグラデ（<code>--page</code>）。ガラスは<strong>浮いているものだけ</strong>（ナビ・上のバー・ポップオーバー・モーダル・フローティングツールバー）。一覧・本文・表は不透明のまま。<code>backdrop-filter</code> がない環境では不透明の <code>--surface</code> に落とす。Light は変えない。この見本はテーマのトグルに関係なく Dark で描く。</p>
+<div class="au-bg">
+  <figure class="au-bg-f">
+    <div class="au-bg-page au-bg-dark" data-theme="dark" role="img" aria-label="Dark のページ背景。斜めグラデ --page"></div>
+    <figcaption>Dark のページ <code>--page</code> <code>linear-gradient(165deg, #1c1b19 0%, #141413 45%, #0e0e0e 100%)</code>。実ページの <code>body</code> は <code>background-attachment: fixed</code> のまま。見本の面は自分で塗っている。真っ黒 <code>#000</code> や <code>#050505</code> の 1 色にはしない</figcaption>
+  </figure>
+  <div class="au-bg-pair">
+    <figure class="au-bg-f">
+      <div class="au-bg-page au-bg-light" data-theme="light" role="img" aria-label="Light のページ背景 --bone #f5f5f4"></div>
+      <figcaption>Light のページ <code>--bone</code> <code>#f5f5f4</code>（変更なし）</figcaption>
+    </figure>
+    <figure class="au-bg-f">
+      <div class="au-bg-page au-bg-solid" data-theme="dark" role="img" aria-label="Dark のソリッド代替 --bone #141413"></div>
+      <figcaption>Dark のソリッド代替 <code>--bone</code> <code>#141413</code>（コントラスト計算など）</figcaption>
+    </figure>
+  </div>
+</div>
 <div class="au-gl" data-theme="dark">
 <figure class="au-gl-f"><div class="au-win" role="img" aria-label="ダークのグラデ背景の上に、ガラスのナビ・上のバー・ポップオーバーと、不透明の本文カード"><div class="au-body-g"><div class="au-h">プロジェクト</div><div class="au-r">ブランドガイド<span>完了</span></div><div class="au-r sel">サイト改修<span>保留</span></div><div class="au-r">請求処理<span>下書き</span></div></div><div class="au-nav-g au-glass"><i class="on"></i><i></i><i></i></div><div class="au-top-g au-glass"><b>Ousiass</b><span>検索</span></div><div class="au-pop-g au-glass"><b>クイック操作</b><span>新規プロジェクト</span><span>設定</span></div></div><figcaption>ガラスあり（<code>backdrop-filter</code> 対応）。ナビ・バー・ポップオーバーだけがガラスで、本文のカードと行は不透明</figcaption></figure>
 <figure class="au-gl-f"><div class="au-win" role="img" aria-label="backdrop-filter がない環境の見え方。ガラスの面が不透明の surface になる"><div class="au-body-g"><div class="au-h">プロジェクト</div><div class="au-r">ブランドガイド<span>完了</span></div><div class="au-r sel">サイト改修<span>保留</span></div><div class="au-r">請求処理<span>下書き</span></div></div><div class="au-nav-g au-glass au-nofx"><i class="on"></i><i></i><i></i></div><div class="au-top-g au-glass au-nofx"><b>Ousiass</b><span>検索</span></div><div class="au-pop-g au-glass au-nofx"><b>クイック操作</b><span>新規プロジェクト</span><span>設定</span></div></div><figcaption>フォールバック（<code>backdrop-filter</code> なし）。ガラスの面は不透明の <code>--surface</code> <code>#1c1c1a</code> に落ちる</figcaption></figure>
@@ -231,6 +247,14 @@ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 12px 32px rgba(0, 0, 0, 0
 #app-ui .au-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 #app-ui .au-tcard{padding:0;overflow:hidden}#app-ui .au-tcard .au-chip{margin:0}
 #app-ui .au-tbl tbody tr:hover .au-chip{background:var(--accent-soft)}
+#app-ui .au-bg{display:grid;gap:16px;margin-top:16px}
+#app-ui .au-bg-f{margin:0;min-width:0}
+#app-ui .au-bg-page{border-radius:var(--r-card);border:1px solid var(--border)}
+#app-ui .au-bg-dark{height:220px;background:linear-gradient(165deg, #1c1b19 0%, #141413 45%, #0e0e0e 100%)}
+#app-ui .au-bg-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+#app-ui .au-bg-light{height:140px;background:#f5f5f4}
+#app-ui .au-bg-solid{height:140px;background:#141413}
+#app-ui .au-bg figcaption{margin-top:8px;font-size:var(--app-desc);line-height:1.6;letter-spacing:.02em;color:var(--mute)}
 #app-ui .au-gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:16px}#app-ui .au-gl-f{margin:0;min-width:0}#app-ui .au-gl-f figcaption{margin-top:8px;font-size:var(--app-desc);line-height:1.6;letter-spacing:.02em;color:var(--mute)}
 #app-ui .au-win{position:relative;height:300px;border-radius:var(--r-card);overflow:hidden;isolation:isolate;background:var(--page);color:var(--ink);font-weight:400}
 #app-ui .au-nav-g,#app-ui .au-top-g,#app-ui .au-pop-g{position:absolute;border-radius:var(--r-card)}
