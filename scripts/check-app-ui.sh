@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # check-app-ui.sh — Issue #20（線ではなく濃さで面を分ける・文字の段・余白と丸み）と #96（文字 5 段・ウェイトは最大 600）の回帰チェック。
+# あわせて、#100（ダークのページ背景はインク #0e0e0e に光・フェード・粒を重ねた地・浮かぶ面だけガラス・一覧と表は不透明・ライトは変えない・--mute 4.5:1）を見る。
 # あわせて、#86（tokens-preview の使い分け表 .ut の行の区切りは --line-soft・th は 400 / 13px / --mute）とフィルタチップ .fchip.on の選択を見る。
 # 依存なし（grep・awk と exit code のみ）。使い方: scripts/check-app-ui.sh [リポジトリルート]
 set -u
@@ -25,21 +26,21 @@ chk '--surface-sel Dark #1e1e21'  '^\[data-theme=dark\]\{[^}]*--surface-sel:#1e1
 chk '--surface-sel Light #ebebea（tokens-preview）' '^:root,\[data-theme=light\]\{[^}]*--surface-sel:#ebebea' "$prev"
 chk '--surface-sel Dark #1e1e21（tokens-preview）'  '^\[data-theme=dark\]\{[^}]*--surface-sel:#1e1e21' "$prev"
 chk '--row-hover Light #f5f5f4 / Dark #1e1e21（index）' '^:root\{[^}]*--row-hover:#f5f5f4' "$idx"
-chk '--row-hover Dark #1e1e21（index）'                '^\[data-theme=dark\]\{[^}]*--row-hover:#1e1e21' "$idx"
+chk '--row-hover Dark #262624（index・#100）'          '^\[data-theme=dark\]\{[^}]*--row-hover:#262624' "$idx"
 chk '--row-hover Light #f5f5f4（tokens-preview）'      '^:root,\[data-theme=light\]\{[^}]*--row-hover:#f5f5f4' "$prev"
-chk '--row-hover Dark #1e1e21（tokens-preview）'       '^\[data-theme=dark\]\{[^}]*--row-hover:#1e1e21' "$prev"
+chk '--row-hover Dark #262624（tokens-preview・#100）' '^\[data-theme=dark\]\{[^}]*--row-hover:#262624' "$prev"
 for f in "$idx" "$prev"; do
   n=$(basename "$f")
   chk "$n: --line-soft は accent 6%" '--line-soft:color-mix\(in srgb,var\(--accent\) 6%,transparent\)' "$f"
   chk "$n: ページ Light #f5f5f4 / カード Light #ffffff を維持" '--bone:#f5f5f4;--mute:#6b6b6e;--surface:#ffffff;' "$f"
-  chk "$n: ページ Dark #050505 / カード Dark #141414 を維持"   '--bone:#050505;--mute:#8b8b8e;--surface:#141414;' "$f"
+  chk "$n: ページ Dark #141413（ソリッド）・--page #0e0e0e・--mute #8b8b8e・カード Dark #1c1c1a（#100）" '--bone:#141413;--page:#0e0e0e;--mute:#8b8b8e;--surface:#1c1c1a;--surface-sel:#1e1e21;--row-hover:#262624;' "$f"
 done
 chk 'tokens-preview: --r-card 16px / --r-pill 999px' '--r-card:16px;--r-pill:999px' "$prev"
 
 # (3) 規定の中身（Issue #20 の決めごと）
 inau '1px の枠線を使わない（カード・表・サブナビ・バナー）' 'カード・表・サブナビ・バナーに <strong>1px の枠線を使わない'
 inau 'Light の面: #f5f5f4 → #ffffff → #ebebea'               '#f5f5f4.*#ffffff.*#ebebea'
-inau 'Dark の面: #050505・#141414 のまま・選択は #1e1e21'    '#050505.*#141414.*#1e1e21'
+inau 'Dark の面: ページ #141413（背景の地は --page #0e0e0e）→ カード #1c1c1a → 選択 #1e1e21（#100）' '#141413.*#1c1c1a.*#1e1e21'
 inau '表の行の区切りは ink / bone 6%（--accent の 6%）'          '<code>--line-soft</code>（<code>--accent</code> の 6%。Light は ink、Dark は bone'
 inau '例外: 入力欄・:focus-visible・danger 40%'               '入力欄.*focus-visible.*危険（danger）の枠 40%'
 inau '文字 5 段: ページタイトル 22 / 600 / 行高 1.35 / 字間 .01em / --app-title' '<td>ページタイトル</td><td>22px / 600</td><td>1\.35</td><td>\.01em</td><td><code>--app-title</code>'
@@ -117,7 +118,7 @@ inpv '#app-ui の見本: 表のセル td は本文 14（--app-body）・行高 1
 inpv '#app-ui の見本: 行の先頭の項目名 .au-it は 15 / 600（--app-item）' '\.au-tbl \.au-it\{font-size:var\(--app-item\);font-weight:600\}'
 inpv '#app-ui の見本: ボタンの字間は 0'                          '#app-ui \.btn\{letter-spacing:0\}'
 nottext '#app-ui の見本の CSS に font-weight:700 がない' "$pv" 'font-weight:700'
-if printf '%s' "$pv" | awk '/<style>/{f=1} f{print}' | grep -Eq 'border:1px solid|border-bottom:1px solid var\(--border\)'; then ng '#app-ui の見本の CSS に 1px solid の枠線がある（区切りの --line-soft は可）'; else ok '#app-ui の見本の CSS に 1px solid の枠線がない'; fi
+if printf '%s' "$pv" | awk '/<style>/{f=1} f{print}' | grep -v '\.au-glass' | grep -Eq 'border:1px solid|border-bottom:1px solid var\(--border\)'; then ng '#app-ui の見本の CSS に 1px solid の枠線がある（区切りの --line-soft は可。ガラス .au-glass は枠を持つ見本なので除く）'; else ok '#app-ui の見本の CSS に 1px solid の枠線がない（.au-glass を除く）'; fi
 sizes=$(printf '%s' "$pv" | awk '/<style>/{f=1} f&&/<\/style>/{exit} f{print}' | grep -o 'font-size:[0-9.]*px' | sort -u | tr '\n' ' ')
 case "$sizes" in *"font-size:12px"*|*"font-size:28px"*) ng "#app-ui の見本に旧サイズ（12 / 28）がある: $sizes";; *) ok "#app-ui の見本の px 直指定に 12 / 28 がない（段は --app-* で 22 / 16 / 15 / 14 / 13）: $sizes";; esac
 # 使い分け表 .ut は index.html と同じ: 行の区切りは --line-soft（--border は表に使わない）・th は 400 / 13px / --mute（#86）
@@ -168,4 +169,140 @@ chk '決まりに「バッジの数字は 11px Mono・最小 18」'             
 chk '見出しのウェイトは最大 600'                                '見出しのウェイトは最大 600' "$idx"
 nottext '「提案」が色の節に残っていない'                        "$(cat "$idx")" '（提案）|提案値'
 chk '--r-lg のラベルはポップオーバー・ドロップ領域'             '--r-lg</code><br><span class="tk">12px · ポップオーバー・ドロップ領域など' "$prev"
+
+# (6) #100: ダークのページ背景はインク #0e0e0e に光・フェード・粒（動きなし）・ガラスは浮かぶ面だけ・一覧と表は不透明・ライトは変えない
+# 規定の CSS の値（Issue #100 の指定どおり）
+# ダークの地: --page は #0e0e0e（インク）。右上・左下の光、上下のフェード、粒の 5 枚を重ねる（Issue #100 の指定どおり）
+au1=$(printf '%s' "$au" | tr '\n' ' ')
+pv1=$(printf '%s' "$pv" | tr '\n' ' ')
+grain='data:image/svg\+xml,%3Csvg xmlns=.http://www\.w3\.org/2000/svg. width=.160. height=.160.%3E%3Cfilter id=.n.%3E%3CfeTurbulence type=.fractalNoise. baseFrequency=.0\.9. numOctaves=.2. stitchTiles=.stitch.[^"]*feColorMatrix values=.0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0\.7 0.[^"]*"'
+for f in "$idx" "$prev"; do
+  n=$(basename "$f")
+  chk "$n: Dark の --page はインク #0e0e0e（斜めグラデにしない）" '^\[data-theme=dark\]\{[^}]*--page:#0e0e0e;' "$f"
+  notchk "$n: --page に linear-gradient を使わない" '--page:linear-gradient' "$f"
+  chk "$n: 地の枠 .pgbg は absolute・inset 0・pointer-events:none・z-index:0・インクのフォールバックは #0e0e0e" '^\.pgbg\{position:absolute;inset:0;overflow:hidden;isolation:isolate;pointer-events:none;z-index:0;background:var\(--page,#0e0e0e\)\}$' "$f"
+  chk "$n: 地の各層は absolute・pointer-events:none" '^\.pgbg>div\{position:absolute;pointer-events:none\}$' "$f"
+  chk "$n: 右上の光 top -33% right -25% 120vh blur 64px opacity .18 radial-gradient(.45 / 60%)" '^\.pgbg-tr\{top:-33%;right:-25%;width:120vh;height:120vh;border-radius:50%;filter:blur\(64px\);opacity:\.18;background:radial-gradient\(circle at center,rgba\(245,245,244,\.45\),transparent 60%\)\}$' "$f"
+  chk "$n: 左下の光 bottom -33% left -25% 100vh blur 64px opacity .10 radial-gradient(.4 / 65%)" '^\.pgbg-bl\{bottom:-33%;left:-25%;width:100vh;height:100vh;border-radius:50%;filter:blur\(64px\);opacity:\.10;background:radial-gradient\(circle at center,rgba\(245,245,244,\.4\),transparent 65%\)\}$' "$f"
+  chk "$n: 上のフェード left 0 right 0 top 0 高さ 40px rgba(14,14,14,.85) → transparent" '^\.pgbg-ft\{left:0;right:0;top:0;height:40px;background:linear-gradient\(to bottom,rgba\(14,14,14,\.85\),transparent\)\}$' "$f"
+  chk "$n: 下のフェード left 0 right 0 bottom 0 高さ 48px rgba(14,14,14,.9) → transparent" '^\.pgbg-fb\{left:0;right:0;bottom:0;height:48px;background:linear-gradient\(to top,rgba\(14,14,14,\.9\),transparent\)\}$' "$f"
+  chk "$n: 粒 inset 0・overlay・opacity .13・fractalNoise 0.9 / 2 / stitch・feColorMatrix（alpha 0.7）" "^\.pgbg-gr\{inset:0;mix-blend-mode:overlay;opacity:\.13;background-image:url\(\"$grain\);background-size:160px 160px\}\$" "$f"
+  chk "$n: 実ページの地は fixed・z-index:0・Dark だけ表示（内容より下・body の背景より上。-1 にしない）" '^body>\.pgbg\{position:fixed;z-index:0;display:none\}html\[data-theme=dark\] body>\.pgbg\{display:block\}html\[data-theme=dark\] body\{position:relative;isolation:isolate\}html\[data-theme=dark\] body>\.(wrap|w)\{position:relative;z-index:1\}$' "$f"
+  notchk "$n: 実ページの地の z-index に -1・calc(var(--z-base) - 1) を使わない（body の背景の裏に隠れて光が消える）" '^body>\.pgbg\{[^}]*z-index:(-|calc)' "$f"
+  chk "$n: Dark の body は background-attachment:fixed のまま" 'html\[data-theme=dark\] body\{background-attachment:fixed\}' "$f"
+  chk "$n: <body> の直後に 5 層の地を置く" '<body><div class="pgbg" aria-hidden="true"><div class="pgbg-tr"></div><div class="pgbg-bl"></div><div class="pgbg-ft"></div><div class="pgbg-fb"></div><div class="pgbg-gr"></div></div>' "$f"
+  notchk "$n: 地に animation・transition・@keyframes（drift・flicker）を付けない" '^\.pgbg[^{]*\{[^}]*(animation|transition)|@keyframes (drift|flicker|pgbg)' "$f"
+  notchk "$n: 地のインクに #000・#000000・#050505 を使わない" '^\.pgbg[^{]*\{[^}]*#(000000|000|050505)\b' "$f"
+  notchk "$n: 地に格子・点・しま（repeating-・conic-gradient）を使わない" '^\.pgbg[^{]*\{[^}]*(repeating-(linear|radial)-gradient|conic-gradient)' "$f"
+  notchk "$n: 地の層に backdrop-filter を付けない" '^\.pgbg[^{]*\{[^}]*backdrop-filter' "$f"
+done
+nl=$(grep -o 'class="pgbg-[a-z]*"' "$idx" | wc -l | tr -d ' ')
+[ "$nl" = 5 ] && ok 'index: 地の層は 5 つだけ（光 2・フェード 2・粒 1。輪や格子の層を足さない）' || ng "index: 地の層の数が違う: $nl"
+nl=$(grep -o 'class="pgbg-[a-z]*"' "$prev" | wc -l | tr -d ' ')
+[ "$nl" = 20 ] && ok 'tokens-preview: 地の層は 4 組（実ページ・地だけの面・窓 2 枚）の 5 層ずつ' || ng "tokens-preview: 地の層の数が違う: $nl"
+for f in "$idx" "$prev"; do
+  n=$(basename "$f")
+  chk "$n: body の背景は var(--page,var(--bone))（Light は --page が無く --bone の 1 色のまま）" 'body\{margin:0;background:var\(--page,var\(--bone\)\)' "$f"
+  notchk "$n: Light（:root）に --page を定義していない（ライトは変えない）" '^:root[^{]*\{[^}]*--page:' "$f"
+  chk "$n: Light の値はそのまま（--bone #f5f5f4・--surface #ffffff・--surface-sel #ebebea・--row-hover #f5f5f4・--mute #6b6b6e）" '^:root[^{]*\{[^}]*--bone:#f5f5f4;--mute:#6b6b6e;--surface:#ffffff;--surface-sel:#ebebea;--row-hover:#f5f5f4;' "$f"
+done
+inau '#app-ui に「4. ダークのページ背景とガラス」の節がある' '<h3>4\. ダークのページ背景とガラス</h3>'
+inau '規定: 地は --page #0e0e0e のインクの上に 5 枚（動きなし・pointer-events:none・コンテンツより下）' '--page = #0e0e0e のインクの上に 5 枚を重ねる（動きなし。pointer-events: none。z-index はコンテンツより下）'
+intext '規定: 右上の光' "$au1" 'position: absolute; top: -33%; right: -25%; width: 120vh; height: 120vh;.*border-radius: 50%; filter: blur\(64px\); opacity: \.18;.*radial-gradient\(circle at center, rgba\(245, 245, 244, \.45\), transparent 60%\);'
+intext '規定: 左下の光' "$au1" 'position: absolute; bottom: -33%; left: -25%; width: 100vh; height: 100vh;.*border-radius: 50%; filter: blur\(64px\); opacity: \.10;.*radial-gradient\(circle at center, rgba\(245, 245, 244, \.4\), transparent 65%\);'
+intext '規定: 上のフェード' "$au1" 'top: 0; height: 40px;.*linear-gradient\(to bottom, rgba\(14, 14, 14, \.85\), transparent\);'
+intext '規定: 下のフェード' "$au1" 'bottom: 0; height: 48px;.*linear-gradient\(to top, rgba\(14, 14, 14, \.9\), transparent\);'
+inau '規定: 粒' 'position: absolute; inset: 0; mix-blend-mode: overlay; opacity: \.13;'
+inau '規定: 粒は fractalNoise baseFrequency 0.9 numOctaves 2 stitchTiles stitch・feColorMatrix' 'feTurbulence fractalNoise baseFrequency 0\.9 numOctaves 2 stitchTiles stitch.*feColorMatrix 0 0 0 0 1 / 0 0 0 0 1 / 0 0 0 0 1 / 0 0 0 0\.7 0'
+nottext '#app-ui（index）: 斜めグラデ・#050505 の 1 色を地にしない' "$au" 'background: linear-gradient\(165deg|--page: ?linear-gradient'
+intext '見本: 地の規定の CSS（光・フェード・粒）' "$pv1" '/\* 右上の光 \*/.*/\* 左下の光 \*/.*/\* 上のフェード \*/.*/\* 下のフェード \*/.*/\* 粒'
+inau '規定: ガラスの background' 'background: rgba\(20, 20, 18, 0\.42\);'
+inau '規定: ガラスの backdrop-filter' 'backdrop-filter: blur\(28px\) saturate\(1\.7\);'
+inau '規定: ガラスの -webkit-backdrop-filter' '-webkit-backdrop-filter: blur\(28px\) saturate\(1\.7\);'
+inau '規定: ガラスの border' 'border: 1px solid rgba\(255, 255, 255, 0\.18\);'
+inau '規定: ガラスの box-shadow は inset 0 1px 0 の 1 行' 'box-shadow: inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\);'
+inpv '見本: ガラスの box-shadow は inset 0 1px 0 の 1 行' 'box-shadow: inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\);'
+# box-shadow に ind を入れない（inset の打ち間違い）
+nottext 'index: box-shadow に ind を入れない（inset が正）' "$au" 'box-shadow:[^;]*\bind\b'
+nottext 'tokens-preview: box-shadow に ind を入れない（inset が正）' "$pv" 'box-shadow:[^;]*\bind\b'
+inau '規定: ガラスは浮いているものだけ（ナビ・上のバー・ポップオーバー・モーダル・フローティングツールバー）' 'ナビ、上のバー、ポップオーバー、モーダル、フローティングツールバー'
+inau '規定: 一覧・本文・表は不透明（--surface #1c1c1a・--row-hover #262624）' '一覧・本文・表は不透明のまま'
+inau '規定: backdrop-filter がない環境は不透明の --surface' '<code>backdrop-filter</code> がない環境では、ガラスを不透明の <code>--surface</code> に落とす'
+inau '規定: ソリッドが要るところは #141413' 'ソリッドの値が要るところ.*<code>#141413</code>'
+inau '規定: 屈折・緑がかった暗さ・写真の全体背景をしない' 'Apple Liquid Glass.*屈折.*緑がかった暗さ.*写真を全体の背景'
+chk 'ガラス .au-glass: Issue の 5 つの値（角丸は --r-card のまま）' '^#app-ui \.au-glass\{background:rgba\(20, 20, 18, 0\.42\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}' "$prev"
+chk 'ガラスのフォールバック: backdrop-filter がなければ不透明の --surface' '@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{#app-ui \.au-glass\{background:var\(--surface\)\}\}' "$prev"
+chk 'フォールバックの見本 .au-nofx は不透明の --surface・backdrop-filter なし' '#app-ui \.au-glass\.au-nofx\{background:var\(--surface\);-webkit-backdrop-filter:none;backdrop-filter:none\}' "$prev"
+# ガラスの数えは #app-ui の見本（$pv）の中だけ。ファイル全体の au-glass は数えない（他の節の .modal などと混ざらないように）
+ng6=$(printf '%s' "$pv" | grep -o 'class="au-\(nav\|top\|pop\)-g au-glass' | wc -l | tr -d ' ')
+na=$(printf '%s' "$pv" | grep -o 'class="[^"]*au-glass' | wc -l | tr -d ' ')
+[ "$ng6" = 6 ] && [ "$na" = 6 ] && ok 'ガラスはナビ・上のバー・ポップオーバーの 3 面だけ（#app-ui の見本の中で、ガラスあり・フォールバックの 2 枚で計 6）' || ng "ガラスの付く面が 3 面×2 枚でない（#app-ui の nav/top/pop: $ng6・#app-ui 全体: $na）"
+notchk '本文の .tbr・.rte-tb はフローティングツールバーではないのでガラスにしない' '(\.tbr|\.rte-tb)[^{]*\{[^}]*backdrop-filter|class="[^"]*(tbr|rte-tb)[^"]*au-glass|class="[^"]*au-glass[^"]*(tbr|rte-tb)' "$prev"
+chk 'Dark の .modal 見本: ガラスの 5 行（角丸は --r-xl のまま・Light の .modal には効かない）' '^html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:rgba\(20, 20, 18, 0\.42\);backdrop-filter:blur\(28px\) saturate\(1\.7\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}$' "$prev"
+chk 'Dark の .modal 見本のフォールバック: backdrop-filter がなければ不透明の --surface' '^@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:var\(--surface\)\}\}$' "$prev"
+chk 'Light の .modal は今のまま（--surface・--line-soft の枠・--r-xl・--shadow-modal）' '^\.modal\{width:100%;max-width:420px;background:var\(--surface\);border:1px solid var\(--line-soft\);border-radius:var\(--r-xl\);box-shadow:var\(--shadow-modal\)\}' "$prev"
+notchk 'Dark の .modal のガラスに動き（transition・animation）を足していない' '\.modal[^{]*\{[^}]*(transition|animation)' "$prev"
+# モーダル影の見本（#st-shadow）: Dark の説明は今のガラスの値にそろえ、Dark の .shpane の後ろにだけ不透明の一覧を置く
+chk 'Dark の .shpane の見出しはガラスの影（inset の光 + 0 12px 32px 0.35）で、--shadow-modal の 40% は書かない' '<div class="shpane" data-theme="dark"><p class="st-h">Dark — <code>inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)</code></p>' "$prev"
+notchk 'Dark の .shpane に 40% の見出し・「影はモーダルだけ。」を残さない' '<div class="shpane" data-theme="dark"><p class="st-h">Dark — <code>0 1px 2px|<div class="shpane" data-theme="dark">.*影はモーダルだけ' "$prev"
+chk 'Light の .shpane（6%・影はモーダルだけ。）は今のまま' '<div class="shpane" data-theme="light"><p class="st-h">Light — <code>0 1px 2px rgb\(0 0 0 / 6%\)</code></p><div class="scrim"><div class="modal" role="group" aria-label="Light のモーダル見本"><header><span style="font-weight:600">プロジェクトを削除</span></header><div class="bd">影はモーダルだけ。</div>' "$prev"
+chk 'Dark の .shpane は、スクリムの前に不透明の一覧 .shback を置く（奥が一覧だとわかる行つき）' '<div class="shpane" data-theme="dark">.*<div class="shbk"><div class="shback" aria-hidden="true"><div class="shrow">.*</div><div class="scrim"><div class="modal"' "$prev"
+notchk 'Light の .shpane の後ろには .shback を置かない' '<div class="shpane" data-theme="light">.*(shback|shbk)' "$prev"
+chk '.shback は不透明の --surface' '^#states \.shback\{[^}]*background:var\(--surface\)' "$prev"
+notchk '.shback・.shrow にガラス（backdrop-filter）・動き（transition・animation）を付けない' '\.(shback|shbk|shrow)[^{]*\{[^}]*(backdrop-filter|transition|animation)' "$prev"
+chk 'Dark の影の見本の下の説明は、ガラスにしない面だけが --line-soft の枠で、上の Dark のモーダルはガラスの枠と影と書く' 'ガラスにしない浮かぶ面の分離は 1px の <code>--line-soft</code> の枠が担う（上の Dark のモーダルはガラスの枠と影）' "$prev"
+chk '--shadow-modal のカード（#stroke）は Light 6% / Dark 40% を残し、Dark のモーダルはガラス（#app-ui の 4）と書く' '<code>--shadow-modal</code><p class="help">Light 0 1px 2px rgb\(0 0 0 / 6%\) ／ Dark 0 1px 2px rgb\(0 0 0 / 40%\).*アプリ UI の Dark のモーダルはガラスの枠と影（<a href="#app-ui-glass">#app-ui の 4</a>）。<code>--shadow-modal</code> の Dark はガラスじゃない浮かぶ面用' "$prev"
+notchk '本文のカード .au-body-g にガラスを付けない（一覧・本文は不透明）' 'class="au-body-g[^"]*au-glass' "$prev"
+chk '本文のカード .au-body-g は不透明の --surface' '#app-ui \.au-body-g\{[^}]*background:var\(--surface\)' "$prev"
+notchk 'ガラスの CSS に動き（transition・animation）を足していない' '\.au-glass[^{]*\{[^}]*(transition|animation)' "$prev"
+nottext '#app-ui（index）に動きの節（motion・transition・animation）を足していない' "$au" '<h3>[^<]*(動き|モーション|アニメーション)'
+# --mute #8b8b8e のコントラスト 4.5:1（表の data-cr の 2 色から計算し、書いてある比と一致するか・基準を超えるか）
+cr=$(printf '%s' "$pv" | grep -o 'data-cr="#[0-9a-f]\{6\} #[0-9a-f]\{6\}">[0-9.]*:1' | sed 's/data-cr="//; s/">/ /; s/:1$//')
+[ "$(printf '%s\n' "$cr" | wc -l | tr -d ' ')" -ge 8 ] && ok '--mute のコントラスト表に 8 行以上（面 7 + mute-on-soft 1）' || ng '--mute のコントラスト表の行が足りない'
+printf '%s\n' "$cr" | while read -r fg bg stated; do
+  calc=$(awk -v fg="$fg" -v bg="$bg" 'function lin(h,  v){v=h/255; return v<=0.03928 ? v/12.92 : ((v+0.055)/1.055)^2.4}
+    function hx(t,  a,b){a=index("0123456789abcdef", substr(t,1,1))-1; b=index("0123456789abcdef", substr(t,2,1))-1; return a*16+b}
+    function lum(c){return 0.2126*lin(hx(substr(c,2,2)))+0.7152*lin(hx(substr(c,4,2)))+0.0722*lin(hx(substr(c,6,2)))}
+    BEGIN{a=lum(fg); b=lum(bg); if(a<b){t=a;a=b;b=t}; printf "%.2f", (a+0.05)/(b+0.05)}')
+  if [ "$calc" = "$stated" ]; then echo "OK $fg $bg $calc"; else echo "NG $fg $bg 計算 $calc・記載 $stated"; fi
+done > /tmp/check-app-ui-cr.$$
+while read -r st fg bg rest; do
+  if [ "$st" = OK ]; then ok "コントラスト: $fg を $bg の上に置く $rest:1（記載と計算が一致）"; else ng "コントラスト: $fg $bg $rest"; fi
+done < /tmp/check-app-ui-cr.$$
+# 4.5:1 以上でなければならない面（ページのインク・右上の光の中心・カード・ガラス）。--row-hover だけは 4.46 で届かず、--mute-on-soft に替える（表の判定どおり）
+for bg in 0e0e0e 212121 1c1c1a 111110 1c1c1b 191917; do
+  r=$(grep "^OK #8b8b8e #$bg " /tmp/check-app-ui-cr.$$ | awk '{print $4}')
+  [ -n "$r" ] && awk -v r="$r" 'BEGIN{exit !(r>=4.5)}' && ok "--mute #8b8b8e は #$bg の上で 4.5:1 以上（$r:1）" || ng "--mute #8b8b8e は #$bg の上で 4.5:1 に届かない（$r）"
+done
+r=$(grep '^OK #9c9c9f #262624 ' /tmp/check-app-ui-cr.$$ | awk '{print $4}')
+[ -n "$r" ] && awk -v r="$r" 'BEGIN{exit !(r>=4.5)}' && ok "--mute-on-soft（#9c9c9f）は --row-hover #262624 の上で 4.5:1 以上（$r:1）" || ng "--mute-on-soft が --row-hover の上で 4.5:1 に届かない（$r）"
+rm -f /tmp/check-app-ui-cr.$$
+# (7) #100: アプリ窓見本と地だけの面。空の 3 面（.au-bg-dark・-light・-solid）はやめ、.au-win の中に地の層を置く。ガラスの見本 .au-gl より前に地だけの面を置く
+nottext '空の 3 面見本（au-bg-page・-dark・-light・-solid・-pair）を HTML・CSS から外した' "$pv" 'au-bg-(page|dark|light|solid|pair)'
+chk '.au-win は自分で background を塗らない（地の層を上から隠さない）。角・はみ出し・isolation だけ' '^#app-ui \.au-win\{position:relative;height:480px;border-radius:var\(--r-card\);overflow:hidden;isolation:isolate;color:var\(--ink\);font-weight:400\}$' "$prev"
+notchk '.au-win・.au-win-bare に background を付けない（--page・--surface・色のどれでも）' '^#app-ui [^{]*\.au-win[^{]*\{[^}]*background' "$prev"
+chk '地だけの面 .au-win-bare は高さだけを変える' '^#app-ui \.au-win-bare\{height:360px\}$' "$prev"
+notchk '.au-win の地に transition・animation・backdrop-filter・background-attachment を付けない' '^#app-ui [^{]*\.au-(win|bg)[^{]*\{[^}]*(transition|animation|backdrop-filter|background-attachment)' "$prev"
+chk '一覧 .au-body-g は不透明の --surface。幅 min(520px,43%) の左の柱（right を持たず、.au-win いっぱいに敷かない）' '^#app-ui \.au-body-g\{position:absolute;left:90px;width:min\(520px,43%\);top:80px;bottom:14px;[^}]*background:var\(--surface\)' "$prev"
+notchk '一覧 .au-body-g に right を付けない（地を消さない）' '#app-ui \.au-body-g\{[^}]*(right:|inset:)' "$prev"
+chk '窓の配置は large.html: ナビ left 14 / top 14 / bottom 14 / 64px' '^#app-ui \.au-nav-g\{left:14px;top:14px;bottom:14px;width:64px;' "$prev"
+chk '窓の配置は large.html: 上のバー left 90 / right 14 / top 14 / 52px' '^#app-ui \.au-top-g\{left:90px;right:14px;top:14px;height:52px;' "$prev"
+chk '窓の配置は large.html: ポップオーバー right 28 / top 88 / 280px' '#app-ui \.au-pop-g\{right:28px;top:88px;width:min\(280px,60%\);padding:16px;' "$prev"
+chk '窓は 1 列（大きな光が見える幅）' '^#app-ui \.au-gl\{display:grid;grid-template-columns:minmax\(0,1fr\);gap:16px;margin-top:16px\}' "$prev"
+lay='<div class="pgbg" aria-hidden="true"><div class="pgbg-tr"></div><div class="pgbg-bl"></div><div class="pgbg-ft"></div><div class="pgbg-fb"></div><div class="pgbg-gr"></div></div>'
+nw=$(printf '%s' "$pv" | grep -o "<div class=\"au-win\"[^>]*>$lay<div class=\"au-body-g\"" | wc -l | tr -d ' ')
+[ "$nw" = 2 ] && ok 'アプリ窓見本 2 枚（ガラスあり・フォールバック）は、最初の子が地の層（一覧より後ろ）' || ng "アプリ窓見本の最初の子が地の層でない（$nw）"
+chk 'フォールバックの窓にも同じ地の層を置く' 'aria-label="backdrop-filter がない環境の見え方。地は同じで、ガラスの面が不透明の surface になる">'"$lay" "$prev"
+chk '地だけの面は 1 つ。dark・中は 5 層だけ（文字や UI を置かない）' '<div class="au-win au-win-bare" data-theme="dark" role="img" aria-label="[^"]*">'"$lay"'</div>$' "$prev"
+nb=$(grep -c 'au-win-bare' "$prev")
+[ "$nb" = 2 ] && ok '地だけの面 au-win-bare は HTML に 1 つ（CSS 1 行 + 面 1）' || ng "au-win-bare の数が違う: $nb"
+chk '地だけの面のキャプションは面の下・--mute' '#app-ui \.au-bg figcaption\{[^}]*color:var\(--mute\)\}' "$prev"
+bg_rule=$(awk '/<h3 id="app-ui-glass">/{f=1} f&&/<p class="rule">/{print NR; exit}' "$prev")
+bg_bg=$(grep -n -m1 '<div class="au-bg">' "$prev" | cut -d: -f1)
+bg_gl=$(grep -n -m1 '<div class="au-gl"' "$prev" | cut -d: -f1)
+if [ -n "$bg_rule" ] && [ -n "$bg_bg" ] && [ -n "$bg_gl" ] && [ "$bg_rule" -lt "$bg_bg" ] && [ "$bg_bg" -lt "$bg_gl" ]; then ok "地だけの面 .au-bg は #app-ui-glass の rule のあと・.au-gl より前（$bg_rule < $bg_bg < $bg_gl）"; else ng "地だけの面 .au-bg の位置が違う（rule: ${bg_rule:-なし}・au-bg: ${bg_bg:-なし}・au-gl: ${bg_gl:-なし}）"; fi
+# スクショ 3 点（1280 ダーク・--mute 4.5:1・backdrop-filter なしのフォールバック）
+for n in glass mute-contrast fallback-no-backdrop-filter; do
+  [ -s "$root/docs/pr-evidence/100/bg100-dark-1280-$n.png" ] && ok "docs/pr-evidence/100/bg100-dark-1280-$n.png がある" || ng "docs/pr-evidence/100/bg100-dark-1280-$n.png がない"
+done
 finish

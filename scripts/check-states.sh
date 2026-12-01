@@ -91,7 +91,7 @@ instates 'tokens-preview #states: スピナー周期は .spin 既存（0.9s）�
 # (4) 既存の正本を壊していない
 for f in "$idx" "$prev"; do
   n=$(basename "$f")
-  chk "$n: Dark 背景 --bone #050505"   '\-\-bone:#050505'            "$f"
+  chk "$n: Dark 背景のソリッド --bone #141413（#100。ページ背景の地は --page #0e0e0e）"   '\-\-bone:#141413'            "$f"
   chk "$n: --mute Light #6b6b6e"        '\-\-mute:#6b6b6e'            "$f"
   chk "$n: --mute Dark #8b8b8e"         '\-\-mute:#8b8b8e'            "$f"
   chk "$n: --focus Light #4a72d0"       '\-\-focus:#4a72d0'           "$f"

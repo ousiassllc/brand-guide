@@ -487,6 +487,15 @@ const list = (arr, f, n = 4) => arr.filter(x => !f(x)).slice(0, n).map(({ s, ...
               t(`${tag}: スクロールバー見本の幅 8px（縦・横・両方向）`, sbOk, sb.map(x => x.missing ? x.id + ' なし' : `${x.id} 縦${x.v} 横${x.h}${x.sh || x.sw ? '' : '（溢れていない）'}`).join(' / '));
             }
           }
+          if (width === 1280) {
+            // #100: 実ページの地（body>.pgbg）は、body の積み重ねの箱の中で内容より下・body の背景より上（z-index:-1 にしない）。Light は出さない
+            const st = await page.ev(`(() => { const c = e => getComputedStyle(e), b = document.body, g = document.querySelector('body>.pgbg'), w = document.querySelector('body>.wrap, body>.w');
+              return { body: [c(b).position, c(b).isolation], bg: g && [c(g).display, c(g).position, c(g).zIndex], wrap: w && [c(w).position, c(w).zIndex] }; })()`);
+            const stOk = theme === 'dark'
+              ? st.body[0] === 'relative' && st.body[1] === 'isolate' && st.bg && st.bg.join() === 'block,fixed,0' && st.wrap && st.wrap.join() === 'relative,1'
+              : st.bg && st.bg[0] === 'none';
+            t(`${tag}: #100 実ページの地は ${theme === 'dark' ? 'body（relative・isolate）の中で z-index 0・内容（z-index 1）より下' : '表示しない（display:none）'}`, stOk, JSON.stringify(st));
+          }
           if (file === 'index.html') {
             const m = await page.ev(MEASURE_INDEX);
             t(`${tag}: #65 可視テキストの font-size がスケールと規定の例外だけ（12〜16・18・24・28・32・40・56。18.72px の既定の h3 を残さない）`, m.badSize.length === 0, m.badSize.slice(0, 4).join(' | '));
