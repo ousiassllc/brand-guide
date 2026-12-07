@@ -341,6 +341,7 @@ inau '規定: ソフトガラスも @supports not で #1c1c1a に縁とハイラ
 inau '規定: ソフトガラス上の文字のコントラスト（光の中心の合成後 #1e1e1d で --ink 16.68・--mute 4.91）' 'ソフトガラス（\.62）の上は、右上の光の中心（<code>#212121</code>）に重ねた <code>#1e1e1d</code> で <code>--ink</code> 16\.68:1・<code>--mute</code> 4\.91:1'
 inau '規定: Dark の Don'"'"'t に一覧・カード・パネルを不透明にしない' 'Dark で、一覧・カード・パネルを不透明にする（不透明は文字が詰まった面だけ）'
 inau '規定: 行には縁を付けない（ホバー #262624・選択 #2a2a2a は値も変えない）' '<strong>行には縁を付けない。</strong>行のホバー <code>--row-hover</code> <code>#262624</code>・選択 <code>--accent-soft</code> <code>#2a2a2a</code> は値も変えない'
+inau '規定: ソフトガラスの上で行が沈んで見えるときだけ、ホバー rgba(255,255,255,.07)・選択 rgba(255,255,255,.09)' '選んだ行が沈んで見えるときだけ、ソフトガラスの上に限りホバー <code>rgba\(255, 255, 255, \.07\)</code>・選択 <code>rgba\(255, 255, 255, \.09\)</code> にしてよい'
 inau '規定: Light は枠なしのまま変えない' 'Light は枠なしのまま変えない'
 inau '規定: 不透明のモーダル（backdrop-filter がない環境・白い内容の上）にも縁とハイライト' 'ガラスにしない不透明のモーダル.*縁 <code>--surface-border</code> とハイライト <code>--surface-highlight</code>'
 inau '規定: ガラスを落とした不透明の面にも縁とハイライト' '落とした面にも縁 <code>--surface-border</code> とハイライト <code>--surface-highlight</code> を付ける'
