@@ -231,20 +231,20 @@ inau '規定: backdrop-filter がない環境は不透明の --surface' '<code>b
 inau '規定: ソリッドが要るところは #141413' 'ソリッドの値が要るところ.*<code>#141413</code>'
 inau '規定: 屈折・緑がかった暗さ・写真の全体背景をしない' 'Apple Liquid Glass.*屈折.*緑がかった暗さ.*写真を全体の背景'
 chk 'ガラス .au-glass: Issue の 5 つの値（角丸は --r-card のまま）' '^#app-ui \.au-glass\{background:rgba\(20, 20, 18, 0\.42\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}' "$prev"
-chk 'ガラスのフォールバック: backdrop-filter がなければ不透明の --surface' '@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{#app-ui \.au-glass\{background:var\(--surface\)\}\}' "$prev"
-chk 'フォールバックの見本 .au-nofx は不透明の --surface・backdrop-filter なし' '#app-ui \.au-glass\.au-nofx\{background:var\(--surface\);-webkit-backdrop-filter:none;backdrop-filter:none\}' "$prev"
+chk 'ガラスのフォールバック: backdrop-filter がなければ不透明の --surface に縁とハイライト（#102）' '@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{#app-ui \.au-glass\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\)\}\}' "$prev"
+chk 'フォールバックの見本 .au-nofx は不透明の --surface・縁とハイライト・backdrop-filter なし（#102）' '#app-ui \.au-glass\.au-nofx\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\);-webkit-backdrop-filter:none;backdrop-filter:none\}' "$prev"
 # ガラスの数えは #app-ui の見本（$pv）の中だけ。ファイル全体の au-glass は数えない（他の節の .modal などと混ざらないように）
 ng6=$(printf '%s' "$pv" | grep -o 'class="au-\(nav\|top\|pop\|toast\)-g au-glass' | wc -l | tr -d ' ')
 na=$(printf '%s' "$pv" | grep -o 'class="[^"]*au-glass' | wc -l | tr -d ' ')
 [ "$ng6" = 8 ] && [ "$na" = 8 ] && ok 'ガラスはナビ・上のバー・ポップオーバー・トーストの 4 面だけ（#app-ui の見本の中で、ガラスあり・フォールバックの 2 枚で計 8）' || ng "ガラスの付く面が 4 面×2 枚でない（#app-ui の nav/top/pop/toast: $ng6・#app-ui 全体: $na）"
 chk 'Dark のトースト #toast はガラス（index・tokens-preview）。Light の #toast は ink の塗りのまま' '^\[data-theme=dark\] #toast\{background:rgba\(20, 20, 18, 0\.42\);color:var\(--ink\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}' "$idx"
-chk 'Dark のトーストのフォールバック: backdrop-filter がなければ不透明の --surface（index）' '^@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\[data-theme=dark\] #toast\{background:var\(--surface\)\}\}' "$idx"
-chk 'Dark のトーストはガラス・フォールバックは不透明の --surface（tokens-preview）' '\[data-theme=dark\] #toast\{background:rgba\(20, 20, 18, 0\.42\);[^}]*backdrop-filter:blur\(28px\) saturate\(1\.7\)[^}]*\}@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\[data-theme=dark\] #toast\{background:var\(--surface\)\}\}' "$prev"
+chk 'Dark のトーストのフォールバック: backdrop-filter がなければ不透明の --surface に縁とハイライト（index・#102）' '^@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\[data-theme=dark\] #toast\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\)\}\}' "$idx"
+chk 'Dark のトーストはガラス・フォールバックは不透明の --surface に縁とハイライト（tokens-preview・#102）' '\[data-theme=dark\] #toast\{background:rgba\(20, 20, 18, 0\.42\);[^}]*backdrop-filter:blur\(28px\) saturate\(1\.7\)[^}]*\}@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\[data-theme=dark\] #toast\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\)\}\}' "$prev"
 chk 'Light の #toast は ink の塗り・bone の文字のまま（index）' '^#toast\{[^}]*background:var\(--ink\);color:var\(--bone\)' "$idx"
 notchk 'Light 側にトーストのガラスを足していない（[data-theme=light] #toast）' '\[data-theme=light\] #toast' "$idx"
 notchk '本文の .tbr・.rte-tb はフローティングツールバーではないのでガラスにしない' '(\.tbr|\.rte-tb)[^{]*\{[^}]*backdrop-filter|class="[^"]*(tbr|rte-tb)[^"]*au-glass|class="[^"]*au-glass[^"]*(tbr|rte-tb)' "$prev"
 chk 'Dark の .modal 見本: ガラスの 5 行（角丸は --r-xl のまま・Light の .modal には効かない）' '^html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:rgba\(20, 20, 18, 0\.42\);backdrop-filter:blur\(28px\) saturate\(1\.7\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}$' "$prev"
-chk 'Dark の .modal 見本のフォールバック: backdrop-filter がなければ不透明の --surface' '^@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:var\(--surface\)\}\}$' "$prev"
+chk 'Dark の .modal 見本のフォールバック: backdrop-filter がなければ不透明の --surface に縁とハイライト（#102）' '^@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\)\}\}$' "$prev"
 chk 'Light の .modal は今のまま（--surface・--line-soft の枠・--r-xl・--shadow-modal）' '^\.modal\{width:100%;max-width:420px;background:var\(--surface\);border:1px solid var\(--line-soft\);border-radius:var\(--r-xl\);box-shadow:var\(--shadow-modal\)\}' "$prev"
 notchk 'Dark の .modal のガラスに動き（transition・animation）を足していない' '\.modal[^{]*\{[^}]*(transition|animation)' "$prev"
 # モーダル影の見本（#st-shadow）: Dark の説明は今のガラスの値にそろえ、Dark の .shpane の後ろにだけ不透明の一覧を置く
@@ -313,6 +313,37 @@ bg_rule=$(awk '/<h3 id="app-ui-glass">/{f=1} f&&/<p class="rule">/{print NR; exi
 bg_bg=$(grep -n -m1 '<div class="au-bg">' "$prev" | cut -d: -f1)
 bg_gl=$(grep -n -m1 '<div class="au-gl"' "$prev" | cut -d: -f1)
 if [ -n "$bg_rule" ] && [ -n "$bg_bg" ] && [ -n "$bg_gl" ] && [ "$bg_rule" -lt "$bg_bg" ] && [ "$bg_bg" -lt "$bg_gl" ]; then ok "地だけの面 .au-bg は #app-ui-glass の rule のあと・.au-gl より前（$bg_rule < $bg_bg < $bg_gl）"; else ng "地だけの面 .au-bg の位置が違う（rule: ${bg_rule:-なし}・au-bg: ${bg_bg:-なし}・au-gl: ${bg_gl:-なし}）"; fi
+# (8) #102: Dark の不透明の面（--surface #1c1c1a の一覧・本文・表・カード・不透明モーダル）は、塗りをそのままに縁とハイライトを足す。行には付けない。Light は変えない
+for f in "$idx" "$prev"; do
+  n=$(basename "$f")
+  chk "$n: Dark に --surface-border rgba(255,255,255,.08) と --surface-highlight rgba(255,255,255,.04) を定義（#102）" '^\[data-theme=dark\]\{[^}]*--surface-border:rgba\(255,255,255,\.08\);--surface-highlight:rgba\(255,255,255,\.04\);' "$f"
+  notchk "$n: Light（:root）に --surface-border・--surface-highlight を定義しない（Light は枠なしのまま）" '^:root[^{]*\{[^}]*--surface-(border|highlight):' "$f"
+  chk "$n: Dark の塗りは変えない（--surface #1c1c1a・--surface-sel #2a2a2a・--row-hover #262624・--accent-soft #2a2a2a）" '^\[data-theme=dark\]\{[^}]*--surface:#1c1c1a;--surface-sel:#2a2a2a;--row-hover:#262624;--border:#2a2a2a;--accent:#f5f5f4;--accent-soft:#2a2a2a;' "$f"
+  notchk "$n: --surface-border はガラスの縁（.18）より弱い（.08 のまま。.1 以上にしない）" '--surface-border:rgba\(255,255,255,\.(1|2|3|4|5)' "$f"
+done
+inau '規定: Dark は枠なしの一色の面を使わない（縁 --surface-border・ハイライト --surface-highlight）' '<strong>Dark は、枠なしの一色の面を使わない。</strong>.*<code>border: 1px solid var\(--surface-border\)</code>.*<code>--surface-border</code> = <code>rgba\(255, 255, 255, \.08\)</code>.*<code>box-shadow: inset 0 1px 0 var\(--surface-highlight\)</code>.*<code>--surface-highlight</code> = <code>rgba\(255, 255, 255, \.04\)</code>'
+inau '規定: ガラスの縁（0.18）より弱く、ガラスのほうが手前に見える差を残す' 'ガラスの縁（<code>rgba\(255, 255, 255, 0\.18\)</code>）より弱く、ガラスのほうが手前に見える差を残す'
+inau '規定: 行には縁を付けない（ホバー #262624・選択 #2a2a2a は値も変えない）' '<strong>行には縁を付けない。</strong>行のホバー <code>--row-hover</code> <code>#262624</code>・選択 <code>--accent-soft</code> <code>#2a2a2a</code> は値も変えない'
+inau '規定: Light は枠なしのまま変えない' 'Light は枠なしのまま変えない'
+inau '規定: 不透明のモーダル（backdrop-filter がない環境・白い内容の上）にも縁とハイライト' 'ガラスにしない不透明のモーダル.*縁 <code>--surface-border</code> とハイライト <code>--surface-highlight</code>'
+inau '規定: ガラスを落とした不透明の面にも縁とハイライト' '落とした面にも縁 <code>--surface-border</code> とハイライト <code>--surface-highlight</code> を付ける'
+intext '規定の CSS: 不透明の面の縁とハイライト' "$au1" '--surface-border: rgba\(255, 255, 255, \.08\);.*--surface-highlight: rgba\(255, 255, 255, \.04\);.*border: 1px solid var\(--surface-border\);.*box-shadow: inset 0 1px 0 var\(--surface-highlight\);'
+intext '見本の CSS: 不透明の面の縁とハイライト・フォールバックにも同じ縁' "$pv1" '--surface-border: rgba\(255, 255, 255, \.08\);.*--surface-highlight: rgba\(255, 255, 255, \.04\);.*border: 1px solid var\(--surface-border\);.*box-shadow: inset 0 1px 0 var\(--surface-highlight\);.*\.glass \{ background: var\(--surface\); border-color: var\(--surface-border\);'
+inpv '見本の規定: Dark は枠なしの一色の面を使わない・縁 .08・ハイライト .04・行には縁を付けない' '<strong>Dark は、枠なしの一色の面を使わない。</strong>.*<code>--surface-border</code> <code>rgba\(255, 255, 255, \.08\)</code>.*<code>--surface-highlight</code> <code>rgba\(255, 255, 255, \.04\)</code>.*行（ホバー <code>#262624</code>・選択 <code>#2a2a2a</code>）には縁を付けない'
+intext '見本の表: --surface-border・--surface-highlight の行（Light はなし・Dark は .08 / .04）' "$pv1" '<code>--surface-border</code></td><td data-label="Light">なし.*data-hex="rgba\(255,255,255,\.08\)".*<code>--surface-highlight</code></td><td data-label="Light">なし.*data-hex="rgba\(255,255,255,\.04\)"'
+chk 'index のコアトークンに --surface-border の見本' '<code class="tok">--surface-border</code>' "$idx"
+chk 'index のコアトークンに --surface-highlight の見本' '<code class="tok">--surface-highlight</code>' "$idx"
+chk 'index: Dark の不透明の面（.sw・.warn・.dd>div・.tbox・.rec・.nm-card・pre.code）に縁とハイライト（行は含めない）' '^\[data-theme=dark\] :is\(\.sw,\.warn,\.dd>div,\.tbox,\.rec,\.nm-card,pre\.code\)\{border:1px solid var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\)\}$' "$idx"
+chk 'tokens-preview: Dark の不透明の面（.card・.note・.sw・.adm・本文カード .au-body-g ほか）に縁 1px とハイライト' '^\[data-theme=dark\] :is\(\.note,\.sw,\.card,\.adm,\.msheet,\.tbox,pre,#app-ui \.au-fig-card,#app-ui \.au-banner,#app-ui \.au-body-g,#states \.shback,#states \.np-card,#p2 \.chart,#p2 \.skel\)\{border:1px solid var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\)\}$' "$prev"
+chk 'tokens-preview: Dark の不透明のモーダル・ダイアログ・ドロップダウンほかは縁の色を --surface-border にしてハイライトを足す（--shadow-modal は残す）' '^\[data-theme=dark\] :is\(#states \.zs \.mdl,[^)]*#states \.dlg,[^)]*\)\{border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\)\}$' "$prev"
+chk 'tokens-preview: Dark の影なしの浮かぶ面（シート・.dd1・.dpn・.tip.alt・.cal）にも縁の色とハイライト' '^\[data-theme=dark\] :is\(\.sheet,[^)]*\)\{border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\)\}$' "$prev"
+for f in "$idx" "$prev"; do
+  n=$(basename "$f")
+  notchk "$n: 縁とハイライトの規則に行（.au-r・.rw・.shrow・--row-hover・--accent-soft）を含めない" '^\[data-theme=dark\] :is\([^)]*(\.au-r|\.rw|\.shrow|row-hover|accent-soft)[^)]*\)\{' "$f"
+  notchk "$n: Dark の縁・ハイライトの規則に動き（transition・animation）を付けない" '^\[data-theme=dark\] :is\([^)]*\)\{[^}]*(transition|animation)' "$f"
+  notchk "$n: ガラスの縁（.18）を不透明の面の規則に使わない" '^\[data-theme=dark\] :is\([^)]*\)\{[^}]*rgba\(255, ?255, ?255, ?0?\.18\)' "$f"
+done
+notchk '.au-r（行）に border を付けない' '#app-ui \.au-r[^{]*\{[^}]*[;{ ]border(-(top|right|bottom|left|width|style|color))?:' "$prev"
 # スクショ 3 点（1280 ダーク・--mute 4.5:1・backdrop-filter なしのフォールバック）
 for n in glass mute-contrast fallback-no-backdrop-filter; do
   [ -s "$root/docs/pr-evidence/100/bg100-dark-1280-$n.png" ] && ok "docs/pr-evidence/100/bg100-dark-1280-$n.png がある" || ng "docs/pr-evidence/100/bg100-dark-1280-$n.png がない"
