@@ -22,6 +22,8 @@ sechas 'forced-colors: active' && ok 'forced-colors 例外' || ng 'forced-colors
 sechas 'オーバーレイ' && ok 'OS オーバーレイ等の制約' || ng 'OS の制約の記述がない'
 sechas '::-webkit-scrollbar' && sechas 'scrollbar-width' && sechas 'scrollbar-color' && ok '擬似要素と標準指定の両方' || ng '擬似要素/標準指定の説明がない'
 sechas 'auto</code> 以外だと <code>::-webkit-scrollbar</code> を無視' && sechas '標準指定を <code>auto</code> に戻す' && ok '標準指定が擬似要素を上書きする優先関係' || ng '優先関係の説明がない'
+sechas 'ページ全体のスクロールバー' && sechas '継承されない' && sechas ':root</code> と、スクロールする子孫.*の両方に同じ指定' && ok 'ページ全体（:root）も対象・継承されないので :root と子孫の両方に書く' || ng 'ページ全体（:root）が対象である旨・両方に書く旨がない'
+sechas ':root::-webkit-scrollbar-thumb, \.scroll::-webkit-scrollbar-thumb' && ok 'CSS の例に :root と .scroll の両方がある' || ng 'CSS の例に :root がない'
 has "$idx" 'href="#scrollbar"' && ok 'ページ内ナビに #scrollbar' || ng 'ページ内ナビに #scrollbar がない'
 
 # (2) tokens-preview.html: 見本（縦・横・両方向。操作可能＝tabindex + role）

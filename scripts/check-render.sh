@@ -252,10 +252,10 @@ const MEASURE_TOKENS = `(() => { ${PAGE_LIB}
   const pillSel = '.btn, .abtn, .pill, .au-chip, .au-nav a';
   out.pills = [...document.querySelectorAll(pillSel)].filter(rendered)
     .map(e => ({ s: sel(e), r: px(cs(e).borderTopLeftRadius), h: e.offsetHeight }));
-  // カード・表・バナー: 枠 0・角 16
+  // カード・表・バナー: Light は枠 0・角 16。Dark（#102）は塗り #1c1c1a のまま、縁 1px rgba(255,255,255,.08)・上辺のハイライト inset 0 1px 0 rgba(255,255,255,.04)
   const flat = ['#app-ui .au-cards .card', '#app-ui .au-tcard', '#app-ui .au-banner'];
   out.flat = flat.map(q => { const e = document.querySelector(q); if (!e) return { s: q, missing: true };
-    return { s: q, bw: ['Top', 'Right', 'Bottom', 'Left'].map(k => cs(e)['border' + k + 'Width']).join(' '), r: cs(e).borderRadius }; });
+    return { s: q, bw: ['Top', 'Right', 'Bottom', 'Left'].map(k => cs(e)['border' + k + 'Width']).join(' '), bc: cs(e).borderTopColor, bs: cs(e).borderTopStyle, sh: cs(e).boxShadow, bg: cs(e).backgroundColor, r: cs(e).borderRadius }; });
   out.navBorder = (() => { const e = document.querySelector('#app-ui .au-nav a'); return e ? ['Top', 'Right', 'Bottom', 'Left'].map(k => cs(e)['border' + k + 'Width']).join(' ') : 'missing'; })();
   // 見本のラベル・ナビ・表は規定の Regular(400)。body の Light(300) をそのまま受けると、見本を写した製品が Light になる（#61）。ドロワーの項目は閉じていても computed を測る
   out.weights = ['.sw2', '.chk', '#p0 .mnav-panel a', '#p0 .bc a', '#states td', '#p2 .atable td'].map(q => { const es = [...document.querySelectorAll(q)];
@@ -466,7 +466,10 @@ const list = (arr, f, n = 4) => arr.filter(x => !f(x)).slice(0, n).map(({ s, ...
             const sp = x => x.w === 20 && x.h === 20 && x.bw === '2px' && x.dur === '0.9s' && x.tf === 'linear' && x.name !== 'none';
             t(`${tag}: スピナー 20px・線 2px・0.9s linear`, all(m.spins, sp), list(m.spins, sp) || `${m.spins.length} 個`);
             t(`${tag}: ボタン・チップ・選択ナビがピル`, all(m.pills, hasPill), list(m.pills, hasPill) || `${m.pills.length} 個`);
-            t(`${tag}: カード・表・バナーの枠 0・角 16、選択ナビの枠 0`, m.flat.every(x => !x.missing && x.bw === '0px 0px 0px 0px' && x.r === '16px') && m.navBorder === '0px 0px 0px 0px', m.flat.map(x => x.missing ? x.s + ' なし' : x.bw + ' ' + x.r).join(' / ') + ' / nav ' + m.navBorder);
+            const flatOk = theme === 'dark'
+              ? x => !x.missing && x.bw === '1px 1px 1px 1px' && x.bs === 'solid' && x.bc === 'rgba(255, 255, 255, 0.08)' && x.sh === 'rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset' && x.bg === 'rgb(28, 28, 26)' && x.r === '16px'
+              : x => !x.missing && x.bw === '0px 0px 0px 0px' && x.sh === 'none' && x.r === '16px';
+            t(`${tag}: カード・表・バナーは ${theme === 'dark' ? '塗り #1c1c1a・縁 1px rgba(255,255,255,.08)・上辺のハイライト inset 0 1px 0 rgba(255,255,255,.04)（#102）' : '枠 0・影なし'}・角 16、選択ナビの枠 0`, m.flat.every(flatOk) && m.navBorder === '0px 0px 0px 0px', m.flat.map(x => x.missing ? x.s + ' なし' : x.bw + ' ' + x.bc + ' ' + x.sh + ' ' + x.bg + ' ' + x.r).join(' / ') + ' / nav ' + m.navBorder);
             t(`${tag}: ラベル・ナビ・表のセルが規定の Regular(400)（Light の 300 を受けない）`, m.weights.every(x => x.n > 0 && x.bad.length === 0), m.weights.map(x => x.q + ' ' + x.n + ' 個' + (x.bad.length ? ' 400 でない: ' + x.bad.join(',') : '')).join(' | '));
             t(`${tag}: 可視テキストのウェイトが 300・400・600 のどれか（700 は使わない）`, m.wts.length === 0, m.wts.slice(0, 4).join(' | '));
             const AT = [[22, '600', 1.35, 0.01], [16, '600', 1.5, 0.01], [15, '600', 1.5, 0.01], [14, '400', 1.7, 0.02], [13, '400', 1.6, 0.02]];

@@ -16,6 +16,8 @@ tyhas 'H1 は必須ではない' && ok 'H1 必須でないことを明記' || ng
 tyhas 'CSS でサイズを調整' && ok 'CSS 調整の推奨を明記' || ng 'CSS 調整の推奨の記述がない'
 tyhas 'レベルを飛ばす' && ok '階層を飛ばす場合の確認を明記' || ng '階層を飛ばす場合の記述がない'
 
+tyhas '等幅（JetBrains Mono）の主コンテンツの最小は <code>sm</code> 14px' && tyhas 'xs</code> 12px は注記・バッジ・補助情報' && ok '等幅の主コンテンツは最小 14px・12px は注記・バッジ・補助だけ' || ng '等幅の主コンテンツの最小 14px の記述がない'
+
 # (2) 既存スケールの維持
 for row in 'xs</code></td><td>0.75</td><td>12<' 'sm</code></td><td>0.875</td><td>14<' 'base</code></td><td>1</td><td>16<' \
            'lg</code></td><td>1.125</td><td>18<' 'xl</code></td><td>1.5</td><td>24<' '2xl</code></td><td>2</td><td>32<' '3xl</code></td><td>2.5</td><td>40<'; do
