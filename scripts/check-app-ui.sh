@@ -72,8 +72,7 @@ chk '.ui .btn はピル（--r-pill）・15px / 600'          '^\.ui \.btn\{[^}]*
 chk '.ui .btn.sm は 14px / 600 にそろえる（通常ボタンは 15）' '\.ui \.btn\.sm\{height:32px;padding:0 14px;font-size:14px\}' "$prev"
 chk 'それ以外のボタン .sec は surface-sel のピル'      '\.sec\{background:var\(--surface-sel\);color:var\(--ink\);border-color:transparent\}' "$prev"
 chk 'danger の枠 45% を維持'                           '\.ui \.dan\{[^}]*border-color:color-mix\(in srgb,var\(--danger\) 45%' "$prev"
-chk 'チップ .pill: 13px / 400・ピル・枠線なし'          '^\.pill\{[^}]*font-size:13px;font-weight:400;[^}]*border-radius:var\(--r-pill\)' "$prev"
-notchk 'チップ .pill に border がない'                  '^\.pill\{[^}]*border:' "$prev"
+chk 'チップ .pill: 13px / 400・ピル・枠は状態色 40%（外寸を .pill.neu とそろえる padding 2px 11px）' '^\.pill\{[^}]*font-size:13px;font-weight:400;padding:2px 11px;border:1px solid color-mix\(in srgb,var\(--c\) 40%,transparent\);border-radius:var\(--r-pill\);color:var\(--c\);background:color-mix\(in srgb,var\(--c\) 10%,transparent\)' "$prev"
 chk '表の区切りは --line-soft'                          '--table-divider:var\(--stroke\) solid var\(--line-soft\)' "$prev"
 chk '表の見出しは 13px・本文は 14px'                    '--table-head-size:13px;--table-body-size:14px' "$prev"
 chk '表の行ホバーは --row-hover'                        '--table-row-hover:var\(--row-hover\)' "$prev"
@@ -118,7 +117,7 @@ inpv '#app-ui の見本: 表のセル td は本文 14（--app-body）・行高 1
 inpv '#app-ui の見本: 行の先頭の項目名 .au-it は 15 / 600（--app-item）' '\.au-tbl \.au-it\{font-size:var\(--app-item\);font-weight:600\}'
 inpv '#app-ui の見本: ボタンの字間は 0'                          '#app-ui \.btn\{letter-spacing:0\}'
 nottext '#app-ui の見本の CSS に font-weight:700 がない' "$pv" 'font-weight:700'
-if printf '%s' "$pv" | awk '/<style>/{f=1} f{print}' | grep -Ev '\.au-(glass|soft)' | grep -Eq 'border:1px solid|border-bottom:1px solid var\(--border\)'; then ng '#app-ui の見本の CSS に 1px solid の枠線がある（区切りの --line-soft は可。ガラス .au-glass・ソフトガラス .au-soft は枠を持つ見本なので除く）'; else ok '#app-ui の見本の CSS に 1px solid の枠線がない（.au-glass・.au-soft を除く）'; fi
+if printf '%s' "$pv" | awk '/<style>/{f=1} f{print}' | grep -Ev '\.au-(glass|soft|opq)' | grep -Eq 'border:1px solid|border-bottom:1px solid var\(--border\)'; then ng '#app-ui の見本の CSS に 1px solid の枠線がある（区切りの --line-soft は可。ガラス .au-glass・ソフトガラス .au-soft・不透明のポップオーバー .au-opq は枠を持つ見本なので除く）'; else ok '#app-ui の見本の CSS に 1px solid の枠線がない（.au-glass・.au-soft・.au-opq を除く）'; fi
 sizes=$(printf '%s' "$pv" | awk '/<style>/{f=1} f&&/<\/style>/{exit} f{print}' | grep -o 'font-size:[0-9.]*px' | sort -u | tr '\n' ' ')
 case "$sizes" in *"font-size:12px"*|*"font-size:28px"*) ng "#app-ui の見本に旧サイズ（12 / 28）がある: $sizes";; *) ok "#app-ui の見本の px 直指定に 12 / 28 がない（段は --app-* で 22 / 16 / 15 / 14 / 13）: $sizes";; esac
 # 使い分け表 .ut は index.html と同じ: 行の区切りは --line-soft（--border は表に使わない）・th は 400 / 13px / --mute（#86）
@@ -242,6 +241,27 @@ chk 'Dark のトーストのフォールバック: backdrop-filter がなけれ�
 chk 'Dark のトーストはガラス・フォールバックは不透明の --surface に縁とハイライト（tokens-preview・#102）' '\[data-theme=dark\] #toast\{background:rgba\(20, 20, 18, 0\.42\);[^}]*backdrop-filter:blur\(28px\) saturate\(1\.7\)[^}]*\}@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\[data-theme=dark\] #toast\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\)\}\}' "$prev"
 chk 'Light の #toast は ink の塗り・bone の文字のまま（index）' '^#toast\{[^}]*background:var\(--ink\);color:var\(--bone\)' "$idx"
 notchk 'Light 側にトーストのガラスを足していない（[data-theme=light] #toast）' '\[data-theme=light\] #toast' "$idx"
+# ガイド直し 3 件: (1) 静止見本 .tst・.tst.zst も Dark はガラス (2) 下が写真・映像・白い資料になりうる浮かぶガラスは不透明の --surface (3) 中立ピル .pill.neu
+chk 'トーストの見た目の文: Light は ink 地に bone 文字・Dark はガラス（#app-ui の 4・backdrop-filter がなければ不透明の --surface #1c1c1a に --ink 字）' '見た目：高さ 40 / ピル / Light は ink 地に bone 文字。Dark はガラス（<a href="#app-ui-glass">#app-ui の 4</a>。<code>backdrop-filter</code> がなければ不透明の <code>--surface</code> <code>#1c1c1a</code> に <code>--ink</code> 字）' "$prev"
+chk 'Dark の静止見本 .tst（.tst.zst を含む）は #toast と同じガラス・フォールバックは不透明の --surface に縁とハイライト' '^\[data-theme=dark\] \.tst\{background:rgba\(20, 20, 18, 0\.42\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\);color:var\(--ink\)\}@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\[data-theme=dark\] \.tst\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\)\}\}' "$prev"
+notchk 'Light の .tst は ink の塗り・bone の文字のまま（[data-theme=light] .tst を足していない）' '\[data-theme=light\] \.tst' "$prev"
+glassrule='浮かぶガラス（ポップオーバー・トースト・上のバー・ナビ）の下が写真・映像・白い資料になりうる画面では、その部品を不透明の <code>--surface</code> <code>#1c1c1a</code>（縁 <code>--surface-border</code>・ハイライト <code>--surface-highlight</code>）にする。白い内容の上のモーダルと同じ扱い。ガラスの濃さを上げる・縁取りを足す・スクリムを敷く、はしない'
+inau '規定: 下が写真・映像・白い資料になりうる浮かぶガラスは不透明の --surface（濃さを上げる・縁取り・スクリムは不可）' "$glassrule"
+chk '見本の規定: 下が写真・映像・白い資料になりうる浮かぶガラスは不透明の --surface（濃さを上げる・縁取り・スクリムは不可）' "$glassrule" "$prev"
+inau '規定: 白い下地の上の浮かぶガラスでは --ink 2.74:1（7:1 に届かず、不透明の --surface にする）' '白い下地の上の浮かぶガラス.*<code>--ink</code> が 2\.74:1 しか出ず.*不透明の <code>--surface</code> にする'
+chk '見本の表: 白い下地の上の浮かぶガラスでは --ink 2.74:1・不透明の --surface #1c1c1a にすると 17.07:1' '白い下地の上の浮かぶガラス（<code>--ink</code> の文字）.*2\.74:1.*data-cr="#ffffff #1c1c1a">17\.07:1' "$prev"
+nwp=$(printf '%s' "$pv" | grep -o 'class="au-pop-g au-opq"' | wc -l | tr -d ' ')
+[ "$nwp" = 1 ] && ok '白い下地の上のポップオーバーの見本（不透明の --surface 版 .au-opq）が 1 つある' || ng "白い下地の上のポップオーバーの見本が 1 つでない（$nwp）"
+notchk '白い下地の上のポップオーバーの見本はガラス（au-glass・backdrop-filter）にしない' 'class="au-pop-g au-opq[^"]*au-glass|\.au-opq[^{]*\{[^}]*backdrop-filter:blur' "$prev"
+chk '不透明のポップオーバー .au-opq: --surface・縁 --surface-border・ハイライト --surface-highlight・--shadow-modal' '^#app-ui \.au-opq\{background:var\(--surface\);border:1px solid var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\)\}' "$prev"
+nepill='中立（下書き・未導入など状態色を持たない）のステータスピルは、地 <code>--surface-sel</code>・文字 <code>--mute-on-soft</code>・<code>--r-full</code>・縁なし'
+chk '規定: 中立のステータスピルは 地 --surface-sel・文字 --mute-on-soft・--r-full・縁なし。状態色のピルとは別の形（index）' "$nepill.*状態色のピル（文字 <code>var\(--状態\)</code>・枠 40%・地 10%）とは別の形" "$idx"
+chk '見本の規定: 中立のステータスピル（見本 .pill.neu）は状態色のピルとは別の形（tokens-preview）' "$nepill（見本 <code>\.pill\.neu</code>）。状態色のピル（文字 <code>var\(--状態\)</code>・枠 40%・地 10%）とは別の形" "$prev"
+chk '.pill.neu は 地 --surface-sel・文字 --mute-on-soft・--r-full・border なし' '^\.pill\.neu\{background:var\(--surface-sel\);color:var\(--mute-on-soft\);border:0;padding:3px 12px;border-radius:var\(--r-full\)\}' "$prev"
+chk '見本: 中立のピル <span class="pill neu"> がある' '<span class="pill neu">' "$prev"
+notchk '見本: 状態色を持たない中立ピルを .pill.neu 以外（--c:var(--mute)）で作っていない' 'class="pill" style="--c:var\(--mute\)"' "$prev"
+chk '見本: 通知バッジの節の中立ピル「下書き · 2」は .pill.neu' '<span class="pill neu">下書き · 2</span>' "$prev"
+chk '--mute-on-soft の値は変えない（color-mix(in srgb, var(--mute) 85%, var(--ink))）' '--mute-on-soft:color-mix\(in srgb,var\(--mute\) 85%,var\(--ink\)\)' "$idx"
 notchk '本文の .tbr・.rte-tb はフローティングツールバーではないのでガラスにしない' '(\.tbr|\.rte-tb)[^{]*\{[^}]*backdrop-filter|class="[^"]*(tbr|rte-tb)[^"]*au-glass|class="[^"]*au-glass[^"]*(tbr|rte-tb)' "$prev"
 chk 'Dark の .modal 見本: ガラスの 5 行（角丸は --r-xl のまま・Light の .modal には効かない）' '^html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:rgba\(20, 20, 18, 0\.42\);backdrop-filter:blur\(28px\) saturate\(1\.7\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}$' "$prev"
 chk 'Dark の .modal 見本のフォールバック: backdrop-filter がなければ不透明の --surface に縁とハイライト（#102）' '^@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\)\}\}$' "$prev"
