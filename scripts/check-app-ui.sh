@@ -22,10 +22,10 @@ order=$(grep -n -o '<section id="typography"\|<section id="app-ui"\|<section id=
 
 # (2) トークン: 値（ライト／ダーク）
 chk '--surface-sel Light #ebebea' '^:root\{[^}]*--surface-sel:#ebebea' "$idx"
-chk '--surface-sel Dark #1e1e21'  '^\[data-theme=dark\]\{[^}]*--surface-sel:#1e1e21' "$idx"
+chk '--surface-sel Dark #2a2a2a'  '^\[data-theme=dark\]\{[^}]*--surface-sel:#2a2a2a' "$idx"
 chk '--surface-sel Light #ebebea（tokens-preview）' '^:root,\[data-theme=light\]\{[^}]*--surface-sel:#ebebea' "$prev"
-chk '--surface-sel Dark #1e1e21（tokens-preview）'  '^\[data-theme=dark\]\{[^}]*--surface-sel:#1e1e21' "$prev"
-chk '--row-hover Light #f5f5f4 / Dark #1e1e21（index）' '^:root\{[^}]*--row-hover:#f5f5f4' "$idx"
+chk '--surface-sel Dark #2a2a2a（tokens-preview）'  '^\[data-theme=dark\]\{[^}]*--surface-sel:#2a2a2a' "$prev"
+chk '--row-hover Light #f5f5f4 / Dark #2a2a2a（index）' '^:root\{[^}]*--row-hover:#f5f5f4' "$idx"
 chk '--row-hover Dark #262624（index・#100）'          '^\[data-theme=dark\]\{[^}]*--row-hover:#262624' "$idx"
 chk '--row-hover Light #f5f5f4（tokens-preview）'      '^:root,\[data-theme=light\]\{[^}]*--row-hover:#f5f5f4' "$prev"
 chk '--row-hover Dark #262624（tokens-preview・#100）' '^\[data-theme=dark\]\{[^}]*--row-hover:#262624' "$prev"
@@ -33,14 +33,14 @@ for f in "$idx" "$prev"; do
   n=$(basename "$f")
   chk "$n: --line-soft は accent 6%" '--line-soft:color-mix\(in srgb,var\(--accent\) 6%,transparent\)' "$f"
   chk "$n: ページ Light #f5f5f4 / カード Light #ffffff を維持" '--bone:#f5f5f4;--mute:#6b6b6e;--surface:#ffffff;' "$f"
-  chk "$n: ページ Dark #141413（ソリッド）・--page #0e0e0e・--mute #8b8b8e・カード Dark #1c1c1a（#100）" '--bone:#141413;--page:#0e0e0e;--mute:#8b8b8e;--surface:#1c1c1a;--surface-sel:#1e1e21;--row-hover:#262624;' "$f"
+  chk "$n: ページ Dark #141413（ソリッド）・--page #0e0e0e・--mute #8b8b8e・カード Dark #1c1c1a（#100）" '--bone:#141413;--page:#0e0e0e;--mute:#8b8b8e;--surface:#1c1c1a;--surface-sel:#2a2a2a;--row-hover:#262624;' "$f"
 done
 chk 'tokens-preview: --r-card 16px / --r-pill 999px' '--r-card:16px;--r-pill:999px' "$prev"
 
 # (3) 規定の中身（Issue #20 の決めごと）
 inau '1px の枠線を使わない（カード・表・サブナビ・バナー）' 'カード・表・サブナビ・バナーに <strong>1px の枠線を使わない'
 inau 'Light の面: #f5f5f4 → #ffffff → #ebebea'               '#f5f5f4.*#ffffff.*#ebebea'
-inau 'Dark の面: ページ #141413（背景の地は --page #0e0e0e）→ カード #1c1c1a → 選択 #1e1e21（#100）' '#141413.*#1c1c1a.*#1e1e21'
+inau 'Dark の面: ページ #141413（背景の地は --page #0e0e0e）→ カード #1c1c1a → 選択 #2a2a2a（#100）' '#141413.*#1c1c1a.*#2a2a2a'
 inau '表の行の区切りは ink / bone 6%（--accent の 6%）'          '<code>--line-soft</code>（<code>--accent</code> の 6%。Light は ink、Dark は bone'
 inau '例外: 入力欄・:focus-visible・danger 40%'               '入力欄.*focus-visible.*危険（danger）の枠 40%'
 inau '文字 5 段: ページタイトル 22 / 600 / 行高 1.35 / 字間 .01em / --app-title' '<td>ページタイトル</td><td>22px / 600</td><td>1\.35</td><td>\.01em</td><td><code>--app-title</code>'
@@ -225,18 +225,23 @@ inpv '見本: ガラスの box-shadow は inset 0 1px 0 の 1 行' 'box-shadow: 
 # box-shadow に ind を入れない（inset の打ち間違い）
 nottext 'index: box-shadow に ind を入れない（inset が正）' "$au" 'box-shadow:[^;]*\bind\b'
 nottext 'tokens-preview: box-shadow に ind を入れない（inset が正）' "$pv" 'box-shadow:[^;]*\bind\b'
-inau '規定: ガラスは浮いているものだけ（ナビ・上のバー・ポップオーバー・モーダル・フローティングツールバー）' 'ナビ、上のバー、ポップオーバー、モーダル、フローティングツールバー'
+inau '規定: ガラスは浮いているものだけ（ナビ・上のバー・ポップオーバー・モーダル・トースト・フローティングツールバー）' 'ナビ、上のバー、ポップオーバー、モーダル、<strong>トースト</strong>、フローティングツールバー'
 inau '規定: 一覧・本文・表は不透明（--surface #1c1c1a・--row-hover #262624）' '一覧・本文・表は不透明のまま'
-inau '規定: backdrop-filter がない環境は不透明の --surface' '<code>backdrop-filter</code> がない環境では、ガラスを不透明の <code>--surface</code> に落とす'
+inau '規定: backdrop-filter がない環境は不透明の --surface' '<code>backdrop-filter</code> がない環境では、ガラスを不透明の <code>--surface</code>（Dark <code>#1c1c1a</code>）に落とす。Dark のトーストも同じ'
 inau '規定: ソリッドが要るところは #141413' 'ソリッドの値が要るところ.*<code>#141413</code>'
 inau '規定: 屈折・緑がかった暗さ・写真の全体背景をしない' 'Apple Liquid Glass.*屈折.*緑がかった暗さ.*写真を全体の背景'
 chk 'ガラス .au-glass: Issue の 5 つの値（角丸は --r-card のまま）' '^#app-ui \.au-glass\{background:rgba\(20, 20, 18, 0\.42\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}' "$prev"
 chk 'ガラスのフォールバック: backdrop-filter がなければ不透明の --surface' '@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{#app-ui \.au-glass\{background:var\(--surface\)\}\}' "$prev"
 chk 'フォールバックの見本 .au-nofx は不透明の --surface・backdrop-filter なし' '#app-ui \.au-glass\.au-nofx\{background:var\(--surface\);-webkit-backdrop-filter:none;backdrop-filter:none\}' "$prev"
 # ガラスの数えは #app-ui の見本（$pv）の中だけ。ファイル全体の au-glass は数えない（他の節の .modal などと混ざらないように）
-ng6=$(printf '%s' "$pv" | grep -o 'class="au-\(nav\|top\|pop\)-g au-glass' | wc -l | tr -d ' ')
+ng6=$(printf '%s' "$pv" | grep -o 'class="au-\(nav\|top\|pop\|toast\)-g au-glass' | wc -l | tr -d ' ')
 na=$(printf '%s' "$pv" | grep -o 'class="[^"]*au-glass' | wc -l | tr -d ' ')
-[ "$ng6" = 6 ] && [ "$na" = 6 ] && ok 'ガラスはナビ・上のバー・ポップオーバーの 3 面だけ（#app-ui の見本の中で、ガラスあり・フォールバックの 2 枚で計 6）' || ng "ガラスの付く面が 3 面×2 枚でない（#app-ui の nav/top/pop: $ng6・#app-ui 全体: $na）"
+[ "$ng6" = 8 ] && [ "$na" = 8 ] && ok 'ガラスはナビ・上のバー・ポップオーバー・トーストの 4 面だけ（#app-ui の見本の中で、ガラスあり・フォールバックの 2 枚で計 8）' || ng "ガラスの付く面が 4 面×2 枚でない（#app-ui の nav/top/pop/toast: $ng6・#app-ui 全体: $na）"
+chk 'Dark のトースト #toast はガラス（index・tokens-preview）。Light の #toast は ink の塗りのまま' '^\[data-theme=dark\] #toast\{background:rgba\(20, 20, 18, 0\.42\);color:var\(--ink\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}' "$idx"
+chk 'Dark のトーストのフォールバック: backdrop-filter がなければ不透明の --surface（index）' '^@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\[data-theme=dark\] #toast\{background:var\(--surface\)\}\}' "$idx"
+chk 'Dark のトーストはガラス・フォールバックは不透明の --surface（tokens-preview）' '\[data-theme=dark\] #toast\{background:rgba\(20, 20, 18, 0\.42\);[^}]*backdrop-filter:blur\(28px\) saturate\(1\.7\)[^}]*\}@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\[data-theme=dark\] #toast\{background:var\(--surface\)\}\}' "$prev"
+chk 'Light の #toast は ink の塗り・bone の文字のまま（index）' '^#toast\{[^}]*background:var\(--ink\);color:var\(--bone\)' "$idx"
+notchk 'Light 側にトーストのガラスを足していない（[data-theme=light] #toast）' '\[data-theme=light\] #toast' "$idx"
 notchk '本文の .tbr・.rte-tb はフローティングツールバーではないのでガラスにしない' '(\.tbr|\.rte-tb)[^{]*\{[^}]*backdrop-filter|class="[^"]*(tbr|rte-tb)[^"]*au-glass|class="[^"]*au-glass[^"]*(tbr|rte-tb)' "$prev"
 chk 'Dark の .modal 見本: ガラスの 5 行（角丸は --r-xl のまま・Light の .modal には効かない）' '^html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:rgba\(20, 20, 18, 0\.42\);backdrop-filter:blur\(28px\) saturate\(1\.7\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\)\}$' "$prev"
 chk 'Dark の .modal 見本のフォールバック: backdrop-filter がなければ不透明の --surface' '^@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{html\[data-theme=dark\] \.modal:not\(\.shpane\[data-theme=light\] \.modal\),\.shpane\[data-theme=dark\] \.modal\{background:var\(--surface\)\}\}$' "$prev"
