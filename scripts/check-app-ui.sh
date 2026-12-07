@@ -300,6 +300,7 @@ chk '窓の配置は large.html: ナビ left 14 / top 14 / bottom 14 / 64px' '^#
 chk '窓の配置は large.html: 上のバー left 90 / right 14 / top 14 / 52px' '^#app-ui \.au-top-g\{left:90px;right:14px;top:14px;height:52px;' "$prev"
 chk '窓の配置は large.html: ポップオーバー right 28 / top 88 / 280px' '#app-ui \.au-pop-g\{right:28px;top:88px;width:min\(280px,60%\);padding:16px;' "$prev"
 chk '窓は 1 列（大きな光が見える幅）' '^#app-ui \.au-gl\{display:grid;grid-template-columns:minmax\(0,1fr\);gap:16px;margin-top:16px\}' "$prev"
+chk '狭い幅（640px 以下）: 窓は 520px、一覧は残り幅（right を使わず width calc）、行は nowrap・ellipsis・状態は絶対配置、ポップオーバーは一覧の下（top 284px）で重ねない' '^@media\(max-width:640px\)\{#app-ui \.au-gl \.au-win\{height:520px\}#app-ui \.au-body-g\{width:calc\(100% - 104px\)\}#app-ui \.au-r\{display:block;position:relative;height:40px;padding-right:68px;line-height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis\}#app-ui \.au-r span\{position:absolute;right:12px;top:0;white-space:nowrap\}#app-ui \.au-pop-g\{left:90px;top:284px;width:calc\(100% - 104px\)\}\}$' "$prev"
 lay='<div class="pgbg" aria-hidden="true"><div class="pgbg-tr"></div><div class="pgbg-bl"></div><div class="pgbg-ft"></div><div class="pgbg-fb"></div><div class="pgbg-gr"></div></div>'
 nw=$(printf '%s' "$pv" | grep -o "<div class=\"au-win\"[^>]*>$lay<div class=\"au-body-g\"" | wc -l | tr -d ' ')
 [ "$nw" = 2 ] && ok 'アプリ窓見本 2 枚（ガラスあり・フォールバック）は、最初の子が地の層（一覧より後ろ）' || ng "アプリ窓見本の最初の子が地の層でない（$nw）"
