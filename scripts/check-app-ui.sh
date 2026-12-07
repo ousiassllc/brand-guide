@@ -257,12 +257,17 @@ chk '.shback は不透明の --surface' '^#states \.shback\{[^}]*background:var\
 notchk '.shback・.shrow にガラス（backdrop-filter）・動き（transition・animation）を付けない' '\.(shback|shbk|shrow)[^{]*\{[^}]*(backdrop-filter|transition|animation)' "$prev"
 chk 'Dark の影の見本の下の説明は、ガラスにしない面だけが --line-soft の枠で、上の Dark のモーダルはガラスの枠と影と書く' 'ガラスにしない浮かぶ面の分離は 1px の <code>--line-soft</code> の枠が担う（上の Dark のモーダルはガラスの枠と影）' "$prev"
 chk '--shadow-modal のカード（#stroke）は Light 6% / Dark 40% を残し、Dark のモーダルはガラス（#app-ui の 4）と書く' '<code>--shadow-modal</code><p class="help">Light 0 1px 2px rgb\(0 0 0 / 6%\) ／ Dark 0 1px 2px rgb\(0 0 0 / 40%\).*アプリ UI の Dark のモーダルはガラスの枠と影（<a href="#app-ui-glass">#app-ui の 4</a>）。<code>--shadow-modal</code> の Dark はガラスじゃない浮かぶ面用' "$prev"
-notchk '本文のカード .au-body-g にガラスを付けない（一覧・本文は不透明）' 'class="au-body-g[^"]*au-glass' "$prev"
-chk '一覧のカード .au-body-g はソフトガラス .au-soft（#102。自分で background を塗らず、不透明の --surface にしない）' '<div class="au-body-g au-soft"><div class="au-h">プロジェクト</div>' "$prev"
+notchk '本文のカード .au-body-g にガラスを付けない（一覧はソフトガラス .au-soft）' 'class="au-body-g[^"]*au-glass' "$prev"
+chk '一覧のカード .au-body-g はソフトガラス .au-soft（#102。自分で background を塗らず、不透明の --surface にしない）' '<div class="au-body-g au-soft"><span class="au-tier">ソフトガラス</span><div class="au-h">プロジェクト</div>' "$prev"
 notchk '一覧のカード .au-body-g に不透明の --surface を塗らない（普通の内容の面はソフトガラス）' '#app-ui \.au-body-g\{[^}]*background' "$prev"
 chk 'ソフトガラス .au-soft: 塗り --surface-soft・blur(20px) saturate(1.4)・縁 --surface-soft-border・ハイライト --surface-soft-highlight（#102）' '^#app-ui \.au-soft\{background:var\(--surface-soft\);-webkit-backdrop-filter:blur\(20px\) saturate\(1\.4\);backdrop-filter:blur\(20px\) saturate\(1\.4\);border:1px solid var\(--surface-soft-border\);box-shadow:inset 0 1px 0 var\(--surface-soft-highlight\)\}$' "$prev"
 chk 'ソフトガラスのフォールバック: backdrop-filter がなければ #1c1c1a の --surface に --surface-border と --surface-highlight（#102）' '^@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{#app-ui \.au-soft\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\)\}\}$' "$prev"
 chk 'フォールバックの見本 .au-soft.au-nofx は不透明の --surface・--surface-border・--surface-highlight・backdrop-filter なし（#102）' '^#app-ui \.au-soft\.au-nofx\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\);-webkit-backdrop-filter:none;backdrop-filter:none\}$' "$prev"
+nt1=$(printf '%s' "$pv" | grep -o 'class="au-tier">浮いてるガラス<' | wc -l | tr -d ' ')
+nt2=$(printf '%s' "$pv" | grep -o 'class="au-tier">ソフトガラス<' | wc -l | tr -d ' ')
+nt3=$(printf '%s' "$pv" | grep -o 'class="au-tier">不透明<' | wc -l | tr -d ' ')
+[ "$nt1$nt2$nt3" = 222 ] && ok '三段のラベル（浮いてるガラス・ソフトガラス・不透明）を窓の中に 2 枚ずつ置く' || ng "三段のラベルが窓に 2 枚ずつない（浮いてる $nt1・ソフト $nt2・不透明 $nt3）"
+chk '三段のラベル .au-tier は --mute・13px の説明の段・右上に重ねる（行を押し下げない）' '#app-ui \.au-tier,#app-ui \.au-pop-g span\.au-tier\{position:absolute;right:12px;top:8px;[^}]*font-size:var\(--app-desc\);font-weight:400;[^}]*color:var\(--mute\)' "$prev"
 nsoft=$(printf '%s' "$pv" | grep -o 'class="au-body-g au-soft[^"]*"' | wc -l | tr -d ' ')
 [ "$nsoft" = 2 ] && ok 'ソフトガラスは一覧の 1 面×2 枚（ガラスあり・フォールバック）' || ng "ソフトガラスの一覧が 2 枚でない（$nsoft）"
 chk 'ログのカード .au-log-g は不透明の --surface・等幅 14px（文字が詰まった面。縁とハイライトは Dark の不透明の面の規則）' '^#app-ui \.au-log-g\{position:absolute;left:90px;width:min\(520px,43%\);top:297px;[^}]*background:var\(--surface\);font-family:var\(--font-mono\);font-size:14px;' "$prev"
