@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+<defs><linearGradient id="prism-glyphbdark-dark-100" gradientUnits="userSpaceOnUse" x1="810.65" y1="480.61" x2="705.03" y2="742.04"><stop offset="0.00" stop-color="#a78bfa" stop-opacity="0.90"/>
+<stop offset="0.40" stop-color="#60a5fa" stop-opacity="0.70"/>
+<stop offset="0.70" stop-color="#7dd3fc" stop-opacity="0.24"/>
+<stop offset="1.00" stop-color="#a78bfa" stop-opacity="0.00"/></linearGradient><filter id="pblur-glyphbdark-dark-100" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6.20"/></filter><filter id="pblur-glyphbdark-dark-100b" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9.50"/></filter></defs><g opacity="0.58"><path d="M810.65,480.61 A300.30,300.30 0 0 1 705.03,742.04" fill="none" stroke="url(#prism-glyphbdark-dark-100)" stroke-width="26.00" stroke-linecap="butt" filter="url(#pblur-glyphbdark-dark-100b)" opacity="0.55"/><path d="M810.65,480.61 A300.30,300.30 0 0 1 705.03,742.04" fill="none" stroke="url(#prism-glyphbdark-dark-100)" stroke-width="14.00" stroke-linecap="butt" filter="url(#pblur-glyphbdark-dark-100)"/></g>
+<path fill-rule="evenodd" d="M812.000,512.000 A300.000,300.000 0 1 1 212.000,512.000 A300.000,300.000 0 1 1 812.000,512.000Z M792.082,512.000 A280.082,260.166 0 1 1 231.918,512.000 A280.082,260.166 0 1 1 792.082,512.000Z" fill="#ffffff"/>
+<path d="M447.00,425.00 H577.00 A11.00,11.00 0 0 1 588.00,436.00 V436.00 A11.00,11.00 0 0 1 577.00,447.00 H447.00 A11.00,11.00 0 0 1 436.00,436.00 V436.00 A11.00,11.00 0 0 1 447.00,425.00 Z" fill="#ffffff"/>
+<path d="M398.00,486.00 H626.00 A12.00,12.00 0 0 1 638.00,498.00 V498.00 A12.00,12.00 0 0 1 626.00,510.00 H398.00 A12.00,12.00 0 0 1 386.00,498.00 V498.00 A12.00,12.00 0 0 1 398.00,486.00 Z" fill="#ffffff"/>
+<path d="M345.00,549.00 H679.00 A13.00,13.00 0 0 1 692.00,562.00 V562.00 A13.00,13.00 0 0 1 679.00,575.00 H345.00 A13.00,13.00 0 0 1 332.00,562.00 V562.00 A13.00,13.00 0 0 1 345.00,549.00 Z" fill="#ffffff"/>
+</svg>

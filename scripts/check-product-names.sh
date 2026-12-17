@@ -13,13 +13,13 @@ card() { printf '%s\n' "$nm" | awk -v id="$1" '/<div class="nm-card"/{f=($0 ~ "i
 rows() { card "$1" | awk '/<tr><td>/{
   s=$0; gsub(/<\/td><td>/,"|",s); gsub(/<[^>]*>/,"",s); print s }'; }
 
-# (1) 節の有無と位置: 重ね塗りの次、文字の前。ジャンプ導線・題・id
+# (1) 節の有無と位置: 重ね塗りの次、ロゴの前。ジャンプ導線・題・id
 [ -n "$nm" ] && ok 'index.html に #product-names 節がある' || ng 'index.html に #product-names 節がない'
-order=$(grep -n -o '<section id="overlay"\|<section id="product-names"\|<section id="typography"' "$idx" | cut -d: -f2- | tr '\n' ' ')
-[ "$order" = '<section id="overlay" <section id="product-names" <section id="typography" ' ] && ok '節の順は 重ね塗り → 製品の名前 → 文字' || ng "節の順が違う: $order"
+order=$(grep -n -o '<section id="overlay"\|<section id="product-names"\|<section id="logos"\|<section id="typography"' "$idx" | cut -d: -f2- | tr '\n' ' ')
+[ "$order" = '<section id="overlay" <section id="product-names" <section id="logos" <section id="typography" ' ] && ok '節の順は 重ね塗り → 製品の名前 → ロゴ → 文字' || ng "節の順が違う: $order"
 chk 'ページ先頭のジャンプ導線に #product-names がある' '<nav class="jump"[^>]*>.*<a href="#product-names">製品の名前</a>' "$idx"
 jump=$(grep -o '<a href="#[a-z-]*">' "$idx" | head -40 | tr '\n' ' ')
-case "$jump" in *'#overlay"> <a href="#product-names"> <a href="#typography">'*) ok 'ジャンプ導線の順は 重ね塗り → 製品の名前 → 文字' ;; *) ng 'ジャンプ導線の順が 重ね塗り → 製品の名前 → 文字 でない' ;; esac
+case "$jump" in *'#overlay"> <a href="#product-names"> <a href="#logos"> <a href="#typography">'*) ok 'ジャンプ導線の順は 重ね塗り → 製品の名前 → ロゴ → 文字' ;; *) ng 'ジャンプ導線の順が 重ね塗り → 製品の名前 → ロゴ → 文字 でない' ;; esac
 insec '節の題は「製品の名前 Product names」' product-names '<h2>製品の名前 Product names</h2>'
 insec '頭の名前は Nefos（2026-11-18 決定）' product-names '有料の仕事ツールの頭の名前は <strong>Nefos</strong>（2026-11-18 決定）'
 for id in names-rule names-nefos names-bare names-oss names-writing; do
@@ -35,7 +35,7 @@ printf '%s' "$r" | grep -Eq '「<strong>Nefos</strong>」＋ふつうの英単�
 printf '%s' "$r" | grep -Eq 'ギリシャ語で「雲」' && ok '仕組み: 由来はギリシャ語の「雲」' || ng '仕組み: 由来の文言が違う'
 printf '%s' "$r" | grep -Eq '会社名 <strong>Ousiass は製品名の頭につけない</strong>' && ok '仕組み: 会社名 Ousiass は製品名の頭につけない' || ng '仕組み: Ousiass を頭につけない規定がない'
 
-# (3) 「Nefos の製品」の表: 11 行・製品名と旧名・リポジトリの組（決定どおり。順も）
+# (3) 「Nefos の製品」の表: 12 行・製品名と旧名・リポジトリの組（決定どおり。順も）
 expect_nefos='Nefos Video|mam
 Nefos Inbox|Hitomado（日本語のニックネーム「ひと窓」）
 Nefos Browser|kozue-browser
@@ -46,16 +46,17 @@ Nefos Trader|pitha-trador
 Nefos Messages|Reloop
 Nefos Calendar|Calenshare
 Nefos Projects|SWORD
-Nefos Phone|dw'
+Nefos Phone|dw
+Nefos Base|nefos-base'
 got=$(rows names-nefos)
-[ "$(printf '%s\n' "$got" | grep -c .)" -eq 11 ] && ok 'Nefos の製品の表は 11 行' || ng "Nefos の製品の表が 11 行でない（$(printf '%s\n' "$got" | grep -c .) 行）"
+[ "$(printf '%s\n' "$got" | grep -c .)" -eq 12 ] && ok 'Nefos の製品の表は 12 行' || ng "Nefos の製品の表が 12 行でない（$(printf '%s\n' "$got" | grep -c .) 行）"
 if [ "$got" = "$expect_nefos" ]; then ok 'Nefos の製品の表: 製品名と旧名・リポジトリの組・順が決定どおり'; else
   ng 'Nefos の製品の表: 製品名と旧名・リポジトリの組・順が決定と違う'
   diff <(printf '%s\n' "$expect_nefos") <(printf '%s\n' "$got") | sed 's/^/        /'
 fi
 printf '%s\n' "$expect_nefos" | while IFS='|' read -r name old; do
   printf '%s\n' "$got" | grep -Fxq -- "$name|$old" || echo "MISSING $name|$old"
-done | grep -q . && ng 'Nefos の製品の表に、決定した組（製品名|旧名）が欠けている' || ok 'Nefos の製品の表に、決定した 11 組がすべてある'
+done | grep -q . && ng 'Nefos の製品の表に、決定した組（製品名|旧名）が欠けている' || ok 'Nefos の製品の表に、決定した 12 組がすべてある'
 [ "$(card names-nefos | grep -c '<th>製品名</th><th>旧名・リポジトリ</th>')" -eq 1 ] && ok 'Nefos の製品の表の列は「製品名」「旧名・リポジトリ」' || ng 'Nefos の製品の表の列見出しが違う'
 # 製品名の書き方: 「Nefos」の直後は半角スペース 1 つ＋頭だけ大文字の英単語。Ousiass は頭につかない
 bad=$(printf '%s\n' "$got" | cut -d'|' -f1 | grep -Ev '^Nefos [A-Z][a-z]+$' || true)
@@ -102,5 +103,27 @@ chk 'style: 製品の名前の節（Issue #22）のコメントがある' '/\* �
 chk 'style: forced-colors で .nm-card に枠 1px solid CanvasText' '@media\(forced-colors:active\)\{[^}]*\.nm-card\{border:1px solid CanvasText\}' "$idx"
 chk 'style: 通常は .nm-card に線を引かない（border:0・surface の地）' '\.nm-card\{background:var\(--surface\);border:0;' "$idx"
 chk 'style: forced-colors で表の奇数行の地を消し、行の上に線' '\.nm-card \.ut tbody tr:nth-child\(odd\)\{background:none\}\.nm-card \.ut tbody tr\{border-top:1px solid CanvasText\}' "$idx"
+
+# (9) ロゴの節（#logos）: 製品ごとに 1 枚のカード。今は Nefos Base だけ。素材は logos/<リポジトリ名>/ にあり、カードから実在するファイルを指す
+lg=$(sec logos)
+[ -n "$lg" ] && ok 'index.html に #logos 節がある' || ng 'index.html に #logos 節がない'
+chk 'ページ先頭のジャンプ導線に #logos「ロゴ」がある' '<nav class="jump"[^>]*>.*<a href="#logos">ロゴ</a>' "$idx"
+insec '節の題は「ロゴ Logos」' logos '<h2>ロゴ Logos</h2>'
+[ "$(printf '%s' "$lg" | grep -o 'class="nm-card lg-card"' | wc -l)" -eq 1 ] && ok 'ロゴのカードは 1 枚（Nefos Base）' || ng 'ロゴのカードが 1 枚でない'
+intext 'ロゴ: カード #logos-nefos-base の題は Nefos Base' "$lg" 'id="logos-nefos-base"><h3>Nefos Base</h3>'
+logos_dir="$root/logos/nefos-base"
+for f in appicon.svg appicon-1024.png appicon-64.png appicon-32.png appicon-16.png glyph-light.svg glyph-dark.svg lockup-light.svg lockup-dark.svg lockup-light.png lockup-dark.png trayicon.png; do
+  [ -s "$logos_dir/$f" ] && ok "logos/nefos-base/$f がある" || ng "logos/nefos-base/$f がない"
+  printf '%s' "$lg" | grep -Fq "href=\"logos/nefos-base/$f\"" && ok "ロゴの節に logos/nefos-base/$f へのリンクがある" || ng "ロゴの節に logos/nefos-base/$f へのリンクがない"
+done
+# 画面に出す画像（src）は実在するファイルを指し、alt がある
+for src in $(printf '%s' "$lg" | grep -o '<img [^>]*' | grep -o 'src="[^"]*"' | cut -d'"' -f2); do
+  [ -s "$root/$src" ] && ok "ロゴの画像 $src が実在する" || ng "ロゴの画像 $src が実在しない"
+done
+[ "$(printf '%s' "$lg" | grep -o '<img ' | wc -l)" -eq "$(printf '%s' "$lg" | grep -o '<img [^>]*alt="[^"]\+"' | wc -l)" ] && ok 'ロゴの画像はすべて alt がある' || ng 'alt のないロゴの画像がある'
+# 枠なしのマークとロックアップはライト版（.lg-l）とダーク版（.lg-d）の 2 枚。ダークのときはダーク版だけを出す
+intext 'ロゴ: 枠なしのマークはライト版 glyph-light.svg（.lg-l）とダーク版 glyph-dark.svg（.lg-d）' "$lg" 'class="lg-l" src="logos/nefos-base/glyph-light\.svg".*class="lg-d" src="logos/nefos-base/glyph-dark\.svg"'
+intext 'ロゴ: ロックアップはライト版 lockup-light.svg（.lg-l）とダーク版 lockup-dark.svg（.lg-d）' "$lg" 'class="lg-l" src="logos/nefos-base/lockup-light\.svg".*class="lg-d" src="logos/nefos-base/lockup-dark\.svg"'
+chk 'style: ダークのときは .lg-l を隠し .lg-d を出す（通常は .lg-d を隠す）' '\.lg-card \.lg-d,\[data-theme=dark\] \.lg-card \.lg-l\{display:none\}\[data-theme=dark\] \.lg-card \.lg-d\{display:block\}' "$idx"
 
 finish

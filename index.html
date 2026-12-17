@@ -68,6 +68,12 @@ pre.code{margin:12px 0 0;padding:16px;background:var(--surface);border-radius:16
 .nm-card .ut tbody tr:nth-child(odd) td:first-child{border-radius:8px 0 0 8px}.nm-card .ut tbody tr:nth-child(odd) td:last-child{border-radius:0 8px 8px 0}
 @media(max-width:640px){.nm-card .h14t tr{border:0;padding:14px 12px}.nm-card .h14t td{padding:0}.nm-card .h14t tbody tr:nth-child(odd){border-radius:8px}}
 @media(forced-colors:active){.nm-card{border:1px solid CanvasText}.nm-card .ut tbody tr:nth-child(odd){background:none}.nm-card .ut tbody tr{border-top:1px solid CanvasText}}
+/* ロゴの節（Issue #55 の「製品の名前」の次）。カードは .nm-card（面・16px の角・Dark の縁）を使う。ライト版・ダーク版の 2 枚の画像は、テーマ（data-theme）に合う方だけ出す */
+.lg-card .lg-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:32px;margin-top:16px}.lg-card figure{margin:0}
+.lg-card figcaption{margin-top:8px;font-size:14px;color:var(--mute-on-soft)}
+.lg-card img{display:block;height:auto}.lg-card .lg-tile{background:var(--bone);border-radius:16px;padding:24px}.lg-card .lg-mark img{width:128px}.lg-card .lg-lockup img{width:100%;max-width:560px;border-radius:16px}
+.lg-card .lg-d,[data-theme=dark] .lg-card .lg-l{display:none}[data-theme=dark] .lg-card .lg-d{display:block}
+.lg-card .lg-files{margin-top:24px}
 .pgbg{position:absolute;inset:0;overflow:hidden;isolation:isolate;pointer-events:none;z-index:0;background:var(--page,#0e0e0e)}
 .pgbg>div{position:absolute;pointer-events:none}
 .pgbg-tr{top:-33%;right:-25%;width:120vh;height:120vh;border-radius:50%;filter:blur(64px);opacity:.18;background:radial-gradient(circle at center,rgba(245,245,244,.45),transparent 60%)}
@@ -84,7 +90,7 @@ body>.pgbg{position:fixed;z-index:0;display:none}html[data-theme=dark] body>.pgb
 <a class="skip" href="#main">本文へ移動</a>
 <div class="top"><span class="logo">OUSIASS<span class="badge">色・フォント・サイズ・UI確定</span></span><div class="seg" role="group" aria-label="テーマ" data-theme-control><button type="button" data-set-theme="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#th-i-light"/></svg><span class="lb">ライト</span></button><button type="button" data-set-theme="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#th-i-dark"/></svg><span class="lb">ダーク</span></button><button type="button" data-set-theme="system" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#th-i-system"/></svg><span class="lb">システム</span></button></div></div>
 <header><h1>UI カラーガイド</h1><p class="lead">Ousiass 全プロダクト共通のカラー・タイポ・サイズ・UI ガイド（確定）。HEX はクリックでコピーできます。</p><p class="lead" style="font-size:14px">スイッチ・ラジオの状態は推奨案（未確定）。ボタンの loading・スピナー・リップルの対象・テーマ切替（3 モード）・フォーカスの実線リング・<code>--z-popup</code> 401・Dark のモーダル影 40%・accent-soft 上の文字（<code>--ink</code> / <code>--mute-on-soft</code>）・ダイアログ本文 base 16・モーダルの閉じ方・ペイン型デスクトップアプリの例外・スイッチのラベル base 16・入力の文字サイズ（base 16 が基本、狭い設定ペインだけ sm 14 可、モバイルは必ず 16）・使えないメニュー項目の opacity <code>.4</code>・全幅バナーの即時の出入りは採用済み。<a href="#dialog">ダイアログ</a> ／ <a href="#pane-app">ペイン型アプリの例外</a> ／ <a href="#proposals">Hitomado 提案の反映（#283〜#287）</a></p></header>
-<nav class="jump" aria-label="ページ内の目次"><a href="#color">色</a><a href="#overlay">重ね塗り</a><a href="#product-names">製品の名前</a><a href="#typography">文字</a><a href="#app-ui">アプリ UI</a><a href="#ui-draft">UI部品</a><a href="#motion">モーション</a><a href="#p0">P0骨格</a><a href="#controls">スイッチ・スライダー</a><a href="#scrollbar">スクロールバー</a><a href="#theme">テーマ切替</a><a href="#states">状態</a><a href="#focus">フォーカス</a><a href="#spinner">スピナー</a><a href="#layers">重なり・影</a><a href="#soft-ripple">accent-soft・リップル</a><a href="#a11y-modes">forced-colors・reduced-motion</a><a href="#dialog">ダイアログ</a><a href="#pane-app">ペイン型の例外</a><a href="#proposals">Hitomado 提案</a><a href="#settings-parts">設定画面のパーツ</a><a href="#p1">P1部品</a><a href="#p2">P2上級</a><a href="#p3">P3メディア</a><a href="tokens-preview.html">トークン可視化 →</a></nav><main id="main"><section id="color"><h2>方針</h2><ul class="p"><li>全プロダクトで<strong>ひとつの共通パレット</strong>を使う</li><li><strong>ライト / ダーク</strong>の両方を必須とする</li><li>UI はほぼ無彩色。静かで余白の多い画面を基本にする</li><li>プリズム（violet→yellow）は<strong>ロゴ・キービジュアル専用</strong>のヒーローアクセント</li><li>状態色は彩度を落とした、ほぼ無彩色寄りの色にする</li></ul></section>
+<nav class="jump" aria-label="ページ内の目次"><a href="#color">色</a><a href="#overlay">重ね塗り</a><a href="#product-names">製品の名前</a><a href="#logos">ロゴ</a><a href="#typography">文字</a><a href="#app-ui">アプリ UI</a><a href="#ui-draft">UI部品</a><a href="#motion">モーション</a><a href="#p0">P0骨格</a><a href="#controls">スイッチ・スライダー</a><a href="#scrollbar">スクロールバー</a><a href="#theme">テーマ切替</a><a href="#states">状態</a><a href="#focus">フォーカス</a><a href="#spinner">スピナー</a><a href="#layers">重なり・影</a><a href="#soft-ripple">accent-soft・リップル</a><a href="#a11y-modes">forced-colors・reduced-motion</a><a href="#dialog">ダイアログ</a><a href="#pane-app">ペイン型の例外</a><a href="#proposals">Hitomado 提案</a><a href="#settings-parts">設定画面のパーツ</a><a href="#p1">P1部品</a><a href="#p2">P2上級</a><a href="#p3">P3メディア</a><a href="tokens-preview.html">トークン可視化 →</a></nav><main id="main"><section id="color"><h2>方針</h2><ul class="p"><li>全プロダクトで<strong>ひとつの共通パレット</strong>を使う</li><li><strong>ライト / ダーク</strong>の両方を必須とする</li><li>UI はほぼ無彩色。静かで余白の多い画面を基本にする</li><li>プリズム（violet→yellow）は<strong>ロゴ・キービジュアル専用</strong>のヒーローアクセント</li><li>状態色は彩度を落とした、ほぼ無彩色寄りの色にする</li></ul></section>
 <section><h2>コアトークン</h2><p class="sub">ロゴキット FINAL w1+x2a と ousiass.com に準拠。</p><div class="grid"><div class="sw"><div class="chip" style="--l:#050505;--d:#ffffff"></div><div class="meta"><code class="tok">--ink</code>
 <div class="hex"><button data-hex="#050505">Light #050505</button><button data-hex="#ffffff">Dark #ffffff</button></div><p>文字・ロゴ・主要アイコン</p></div></div><div class="sw"><div class="chip" style="--l:#f5f5f4;--d:#141413"></div><div class="meta"><code class="tok">--bone</code>
 <div class="hex"><button data-hex="#f5f5f4">Light #f5f5f4</button><button data-hex="#141413">Dark #141413</button></div><p>ページ背景。ダークの地は <code>--page</code> = <code>#0e0e0e</code> に光を重ねたもの（<a href="#app-ui">アプリ UI の「4」</a>）で、ソリッドが要るところは #141413。真っ黒 #000 禁止</p></div></div><div class="sw"><div class="chip" style="--l:#6b6b6e;--d:#8b8b8e"></div><div class="meta"><code class="tok">--mute</code>
@@ -151,7 +157,8 @@ body>.pgbg{position:fixed;z-index:0;display:none}html[data-theme=dark] body>.pgb
 <tr><td>Nefos Messages</td><td>Reloop</td></tr>
 <tr><td>Nefos Calendar</td><td>Calenshare</td></tr>
 <tr><td>Nefos Projects</td><td>SWORD</td></tr>
-<tr><td>Nefos Phone</td><td>dw</td></tr></tbody></table></div>
+<tr><td>Nefos Phone</td><td>dw</td></tr>
+<tr><td>Nefos Base</td><td>nefos-base</td></tr></tbody></table></div>
 <div class="nm-card" id="names-bare"><h3>3. 頭に何もつけない製品</h3>
 <table class="ut h14t"><thead><tr><th>製品名</th><th>リポジトリ</th></tr></thead><tbody>
 <tr><td>AI Liver</td><td>ai-liver</td></tr>
@@ -162,6 +169,20 @@ body>.pgbg{position:fixed;z-index:0;display:none}html[data-theme=dark] body>.pgb
 <li>欧文は「Nefos Video」のように<strong>頭だけ大文字</strong>で、間に<strong>半角スペース</strong></li>
 <li>カタカナで書くときは「<strong>ネフォス</strong>」</li>
 <li>リポジトリ名・ファイル名・パスは今のまま。<strong>製品名とは別</strong>（例: Nefos Video のリポジトリは <code>mam</code> のまま）</li></ul></div>
+</div></section>
+<section id="logos" class="lg"><h2>ロゴ Logos</h2><p class="sub">ロゴは製品ごとに 1 枚のカードで載せる。素材は <code>logos/&lt;リポジトリ名&gt;/</code> に置き、中身は変えずに配る。枠なしのマークとロックアップは、ページのテーマに合うライト版・ダーク版を出す。</p>
+<div class="nm-list">
+<div class="nm-card lg-card" id="logos-nefos-base"><h3>Nefos Base</h3>
+<div class="lg-row">
+<figure class="lg-mark"><div class="lg-tile"><img src="logos/nefos-base/appicon.svg" width="128" height="128" alt="Nefos Base の枠つきマーク"></div><figcaption>枠つきのマーク（アプリアイコン）</figcaption></figure>
+<figure class="lg-mark"><div class="lg-tile"><img class="lg-l" src="logos/nefos-base/glyph-light.svg" width="128" height="128" alt="Nefos Base の枠なしのマーク（ライト版）"><img class="lg-d" src="logos/nefos-base/glyph-dark.svg" width="128" height="128" alt="Nefos Base の枠なしのマーク（ダーク版）"></div><figcaption>枠なしのマーク（ライト・ダーク）</figcaption></figure>
+</div>
+<div class="lg-row"><figure class="lg-lockup"><img class="lg-l" src="logos/nefos-base/lockup-light.svg" width="2000" height="560" alt="Nefos Base のロックアップ（ライト版）"><img class="lg-d" src="logos/nefos-base/lockup-dark.svg" width="2000" height="560" alt="Nefos Base のロックアップ（ダーク版）"><figcaption>ロックアップ（ライト・ダーク）</figcaption></figure></div>
+<table class="ut h14t lg-files"><thead><tr><th>種類</th><th>ファイル（<code>logos/nefos-base/</code>）</th></tr></thead><tbody>
+<tr><td>枠つきのマーク</td><td><a href="logos/nefos-base/appicon.svg">appicon.svg</a>・<a href="logos/nefos-base/appicon-1024.png">appicon-1024.png</a>・<a href="logos/nefos-base/appicon-64.png">64</a>・<a href="logos/nefos-base/appicon-32.png">32</a>・<a href="logos/nefos-base/appicon-16.png">16</a></td></tr>
+<tr><td>枠なしのマーク</td><td><a href="logos/nefos-base/glyph-light.svg">glyph-light.svg</a>・<a href="logos/nefos-base/glyph-dark.svg">glyph-dark.svg</a></td></tr>
+<tr><td>ロックアップ（2000×560）</td><td><a href="logos/nefos-base/lockup-light.svg">lockup-light.svg</a>・<a href="logos/nefos-base/lockup-light.png">lockup-light.png</a>・<a href="logos/nefos-base/lockup-dark.svg">lockup-dark.svg</a>・<a href="logos/nefos-base/lockup-dark.png">lockup-dark.png</a></td></tr>
+<tr><td>トレイ（64×64）</td><td><a href="logos/nefos-base/trayicon.png">trayicon.png</a></td></tr></tbody></table></div>
 </div></section>
 <section id="typography" class="ty"><h2>文字 Typography</h2><p class="sub">本文 16px 基準。フォントはすべて SIL OFL。<strong>フォント: 確定（A = Sora＋Noto Sans JP / JetBrains Mono）</strong>。サイズスケール: 確定（xs 12 / sm 14 / base 16 / lg 18 / xl 24 / 2xl 32 / 3xl 40）。<a href="tokens-preview.html">ライト／ダークで実フォント表示を見る →</a></p>
 <h3 class="h">フォントスタック</h3><table><tr><th>用途</th><th>フォント</th><th>CSS</th></tr>
