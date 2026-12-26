@@ -367,7 +367,7 @@ box-shadow: inset 0 1px 0 var(--surface-soft-highlight);
 <div class="card"><h4>ページのセクション</h4><div class="dg" style="display:grid;gap:var(--gap-section)"><div class="b" style="height:28px">セクション A</div><div class="b" style="height:28px">セクション B</div></div><ul class="vals"><li>標準 72px (--gap-section)</li><li>スマホ・密な画面 48px (--s-12)</li></ul></div>
 <div class="card"><h4>チェックボックス群</h4><div class="dg" style="display:grid;gap:var(--gap-option)"><div class="b" style="height:24px">メール</div><div class="b" style="height:24px">プッシュ通知</div></div><div class="dg" style="display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4)"><div class="b" style="height:24px;width:96px">月曜日</div><div class="b" style="height:24px;width:96px">火曜日</div><div class="b" style="height:24px;width:96px">水曜日</div><div class="b" style="height:24px;width:96px">木曜日</div><div class="b" style="height:24px;width:96px">金曜日</div></div><ul class="vals"><li>縦並び 4px (--gap-option)</li><li>横並びで折り返すとき 左右 16px (--s-4)・上下 8px (--s-2)</li></ul></div>
 <div class="card"><h4>ペイン端・区切り線のそばの空状態</h4><div class="dg" style="display:flow-root;padding:0;border-style:solid"><div style="margin:var(--s-3);padding:24px 16px;border:1px dashed var(--border);border-radius:var(--r-lg);font-size:12px;text-align:center">まだ項目がありません</div></div><ul class="vals"><li>外余白 12px (--s-3)</li><li>破線の枠はそのまま</li></ul></div>
-<div class="card"><h4>UA 既定の余白・枠のリセット</h4><pre tabindex="0" role="region" aria-label="UA 既定の余白・枠のリセットの CSS 例" style="margin:8px 0;padding:12px;overflow-x:auto;font-size:14px;line-height:1.7"><code>p, ul, ol, dl, fieldset {
+<div class="card"><h4>UA 既定の余白・枠のリセット</h4><pre tabindex="0" role="region" aria-label="UA 既定の余白・枠のリセットの CSS 例" style="margin:8px 0;padding:12px;overflow-x:auto;font-size:14px;line-height:1.7"><code>p, ul, ol, dl, dd, fieldset {
   margin: 0;
   padding: 0;
   border: 0;
@@ -376,7 +376,7 @@ box-shadow: inset 0 1px 0 var(--surface-soft-highlight);
   display: flex;
   flex-direction: column;
   gap: var(--gap-para);
-}</code></pre><ul class="vals"><li>p・ul・ol・dl・fieldset の余白と枠は 0</li><li>間隔は親の gap で決める</li></ul></div>
+}</code></pre><ul class="vals"><li>p・ul・ol・dl・dd・fieldset の余白と枠は 0</li><li>間隔は親の gap で決める</li></ul></div>
 </div>
 <p class="help" style="margin-top:12px">名前付きトークン：<code>--gap-menu --gap-option --gap-grid(-lg/-dense) --gap-label --gap-field --gap-help --gap-h2 --gap-h3 --gap-heading-body --gap-para --pad-card(-sm) --gap-card-section --gap-inline --gap-section(-sm) --menu-item-h --menu-pad-x</code></p>
 </section>
