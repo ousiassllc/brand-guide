@@ -343,7 +343,7 @@ box-shadow: inset 0 1px 0 var(--surface-soft-highlight);</pre>
 <section id="states" class="spec"><h2>ボタン・スイッチ・ラジオの状態 States</h2><p class="sub">通常・disabled（opacity <code>.4</code>）・スイッチ OFF/ON・ラジオの見本は変えず、足りない状態を決める。<a href="tokens-preview.html#st-buttons">ボタン</a> ／ <a href="tokens-preview.html#st-switch">スイッチ・ラジオ</a> の操作できる見本。</p>
 <div class="dd"><div><h3>ボタン <span class="tag">採用</span></h3><ul class="p"><li>default / hover（色・背景のみ、≤180ms）/ focus-visible / active（リップルは既存）/ disabled（opacity <code>.4</code>・操作不可。入力欄も <code>.4</code>）/ <strong>loading</strong></li>
 <li><strong>loading</strong>: 寸法を維持し、薄くしない（opacity を掛けない）。ラベルは透明にして幅を保ち、中央にスピナーを重ねる。<code>aria-busy="true"</code>、クリックは無効（<code>disabled</code> の opacity <code>.4</code> とは別に扱う）。参照: hitomado#254</li>
-<li>危険ボタン（<code>dan</code>）: 地・枠・文字は既存の <code>--danger</code>（枠 45% / hover は 10% の薄い混ぜ）。新しい色は作らない</li></ul></div>
+<li>危険ボタン（<code>dan</code>）: 地・枠・文字は既存の <code>--danger</code>（枠 45% / hover は 10% の薄い混ぜ）。新しい色は作らない</li><li>ゴーストボタン（<code>ghost</code>）: 地は透明、文字は <code>--ink</code>、hover は地 <code>--surface-sel</code></li></ul></div>
 <div><h3>スイッチ・ラジオ <span class="tag">推奨案</span></h3><ul class="p"><li><strong>スイッチ</strong>: 既定寸法（36×20・つまみ 14）・OFF（accent-soft＋border）/ ON（accent・つまみ bone）は維持。disabled は他部品と同じ opacity <code>.4</code>。つまみの移動と背景の遷移は <code>--motion-base</code>（180ms）の色・位置のみ（バウンス禁止）</li>
 <li><strong>ラジオ</strong>: <strong>18px の円</strong>、枠は <code>--mute</code> 1px。選択は <code>--accent</code> 地の中央に <strong>6px の <code>--bone</code> の点</strong>。focus は 3px の <code>--focus</code> リング、disabled は opacity <code>.4</code>（ラベルは <code>--mute</code>）</li></ul>
 <p class="sub" style="font-size:14px"><strong>代替:</strong> スイッチの disabled を opacity ではなく border / mute だけで示す。</p></div></div></section>
