@@ -478,4 +478,8 @@ inh3     'tokens-preview #st-settings-parts: 題なしアラートは warning �
 inh3     'tokens-preview #st-settings-parts: info のアラート' st-settings-parts 'class="al np-note" style="--c:var\(--info\)"'
 chk      'tokens-preview: ページ送りの「N ページ目」は sm 14・--mute'  '#states \.np-pg-n\{font-size:14px;color:var\(--mute\)\}' "$prev"
 
+# (8) 無効な状態の補助テキストは地に対して 2.5:1 以上（opacity を重ねず --mute のまま）
+insec '#states: 無効な状態の補助テキストは地に対して 2.5:1 以上' states '無効な状態の補助テキスト（説明・理由・ヒント）は地に対して 2\.5:1 以上'
+insec '#states: 補助テキストに opacity を重ねず --mute のまま（重ねると約 1.7:1 / 1.9:1）' states '<code>--mute</code> のまま.*約 1\.7:1.*約 1\.9:1'
+
 finish

@@ -126,4 +126,9 @@ intext 'ロゴ: 枠なしのマークはライト版 glyph-light.svg（.lg-l）�
 intext 'ロゴ: ロックアップはライト版 lockup-light.svg（.lg-l）とダーク版 lockup-dark.svg（.lg-d）' "$lg" 'class="lg-l" src="logos/nefos-base/lockup-light\.svg".*class="lg-d" src="logos/nefos-base/lockup-dark\.svg"'
 chk 'style: ダークのときは .lg-l を隠し .lg-d を出す（通常は .lg-d を隠す）' '\.lg-card \.lg-d,\[data-theme=dark\] \.lg-card \.lg-l\{display:none\}\[data-theme=dark\] \.lg-card \.lg-d\{display:block\}' "$idx"
 
+# (10) ロゴの節: Nefos 共通のアプリアイコン枠（地 #1c1c1a・角丸 一辺の 23.5%・縁 白 .18）。製品ごとのカードより前に置く
+insec 'ロゴ: Nefos の枠つきマークの地は #1c1c1a・角丸は一辺の 23.5%' logos 'アプリアイコン.*地は <code>#1c1c1a</code>、角丸は一辺の 23\.5%'
+insec 'ロゴ: 枠の縁は白 .18（rgba(255, 255, 255, 0.18)）' logos '縁は白 \.18（<code>rgba\(255, 255, 255, 0\.18\)</code>）'
+intext 'ロゴ: アプリアイコン枠の規定は製品ごとのカードより前' "$(printf '%s\n' "$lg" | awk '/<div class="nm-list">/{exit} {print}')" '23\.5%'
+
 finish
