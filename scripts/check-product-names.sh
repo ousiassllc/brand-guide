@@ -131,4 +131,10 @@ insec 'ロゴ: Nefos の枠つきマークの地は #1c1c1a・角丸は一辺の
 insec 'ロゴ: 枠の縁は白 .18（rgba(255, 255, 255, 0.18)）' logos '縁は白 \.18（<code>rgba\(255, 255, 255, 0\.18\)</code>）'
 intext 'ロゴ: アプリアイコン枠の規定は製品ごとのカードより前' "$(printf '%s\n' "$lg" | awk '/<div class="nm-list">/{exit} {print}')" '23\.5%'
 
+# 規定の値と配布素材 appicon.svg がずれていないこと
+icon="$root/logos/nefos-base/appicon.svg"
+chk 'ロゴ素材: appicon.svg の地は #1c1c1a' 'fill="#1c1c1a"' "$icon"
+chk 'ロゴ素材: appicon.svg の角丸は 240.64 / 1024 = 23.5%' 'A 240\.6400,240\.6400 ' "$icon"
+chk 'ロゴ素材: appicon.svg の縁は白 .18' 'stroke="rgba\(255,255,255,0\.18\)"' "$icon"
+
 finish
