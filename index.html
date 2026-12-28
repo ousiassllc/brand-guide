@@ -31,6 +31,8 @@ h1{font-weight:300;font-size:clamp(32px,6vw,56px);line-height:1.3;margin:0 0 16p
 .prismbar{height:120px;border-radius:16px;background:var(--prism);margin-top:40px}
 .warn{margin-top:24px;padding:16px 20px;border-radius:16px;background:var(--surface);font-size:14px}
 ul.p{padding-left:1.2em}ul.p li{margin:8px 0}
+/* 本文の行長は 45em まで（日本語の全角 35〜45 字）。表・コード・図・見本には掛けない。.warn・.alt・footer は箱の幅（地・枠・区切り線）を変えず、中の段落に掛ける */
+.lead,.sub,ul.p li,.meta p,.rec>p,.warn p,.alt p,footer p{max-width:45em}.warn p,.alt p,footer p{margin:0}
 .dd{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}@media(max-width:640px){.dd{grid-template-columns:1fr}header{padding:56px 0 40px}}
 .dd>div{background:var(--surface);border-radius:16px;padding:22px}.dd h3{margin:0 0 8px;font-weight:400}
 .demo{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;border:0;background:var(--surface-sel)}
@@ -109,7 +111,7 @@ body>.pgbg{position:fixed;z-index:0;display:none}html[data-theme=dark] body>.pgb
 <div class="hex"><button data-hex="#4a72d0">Light #4a72d0</button><button data-hex="#60a5fa">Dark #60a5fa</button></div><p>キービジュアル専用</p></div></div><div class="sw"><div class="chip" style="--l:#3aaaba;--d:#22d3ee"></div><div class="meta"><code class="tok">--prism-cyan</code>
 <div class="hex"><button data-hex="#3aaaba">Light #3aaaba</button><button data-hex="#22d3ee">Dark #22d3ee</button></div><p>キービジュアル専用</p></div></div><div class="sw"><div class="chip" style="--l:#3d9a7a;--d:#34d399"></div><div class="meta"><code class="tok">--prism-green</code>
 <div class="hex"><button data-hex="#3d9a7a">Light #3d9a7a</button><button data-hex="#34d399">Dark #34d399</button></div><p>キービジュアル専用</p></div></div><div class="sw"><div class="chip" style="--l:#b8a24a;--d:#fbbf24"></div><div class="meta"><code class="tok">--prism-yellow</code>
-<div class="hex"><button data-hex="#b8a24a">Light #b8a24a</button><button data-hex="#fbbf24">Dark #fbbf24</button></div><p>キービジュアル専用</p></div></div></div><div class="warn">⚠️ UI 部品（ボタン・リンク・入力欄・バッジ）にはプリズムを使いません。例外はフォーカスリングで blue を薄く借りる場合のみ。</div></section>
+<div class="hex"><button data-hex="#b8a24a">Light #b8a24a</button><button data-hex="#fbbf24">Dark #fbbf24</button></div><p>キービジュアル専用</p></div></div></div><div class="warn"><p>⚠️ UI 部品（ボタン・リンク・入力欄・バッジ）にはプリズムを使いません。例外はフォーカスリングで blue を薄く借りる場合のみ。</p></div></section>
 <section><h2>UI アクセント</h2><p class="sub">インク色をそのままアクセントにする、モノトーン基調。</p><div class="grid"><div class="sw"><div class="chip" style="--l:#050505;--d:#f5f5f4"></div><div class="meta"><code class="tok">--accent</code>
 <div class="hex"><button data-hex="#050505">Light #050505</button><button data-hex="#f5f5f4">Dark #f5f5f4</button></div><p>主ボタン・リンク・選択状態</p></div></div><div class="sw"><div class="chip" style="--l:#e7e7e5;--d:#2a2a2a"></div><div class="meta"><code class="tok">--accent-soft</code>
 <div class="hex"><button data-hex="#e7e7e5">Light #e7e7e5</button><button data-hex="#2a2a2a">Dark #2a2a2a</button></div><p>ホバー・選択背景</p></div></div><div class="sw"><div class="chip" style="--l:#4a72d0;--d:#60a5fa"></div><div class="meta"><code class="tok">--focus</code>
@@ -137,7 +139,7 @@ body>.pgbg{position:fixed;z-index:0;display:none}html[data-theme=dark] body>.pgb
 <h3>トークン <span class="tag">採用</span></h3><table class="ut h14t ov-t"><thead><tr><th>名前</th><th>HEX</th><th>用途</th><th>テーマで変えるか</th></tr></thead><tbody>
 <tr><td><code>--overlay-deep</code></td><td><span class="ov-sw" style="background:#5a0000"></span><span class="hex"><button data-hex="#5a0000">#5a0000</button></span></td><td>平均の相対輝度が 0.11 以上の写真（読めない写真も）に塗る</td><td>変えない（ライト／ダーク共通）</td></tr>
 <tr><td><code>--overlay-pale</code></td><td><span class="ov-sw" style="background:#ff8c96"></span><span class="hex"><button data-hex="#ff8c96">#ff8c96</button></span></td><td>平均の相対輝度が 0.11 より暗い写真に塗る</td><td>変えない（ライト／ダーク共通）</td></tr></tbody></table>
-<div class="warn" id="overlay-limit"><strong>制限</strong>：中間調の写真（輝度およそ 0.02〜0.4）では、半透明の 1 色だけではコントラスト 3:1 に届かない。不透明度を上げる・縁取りを足す案は採らない（悠太さんの決定）。</div></section>
+<div class="warn" id="overlay-limit"><p><strong>制限</strong>：中間調の写真（輝度およそ 0.02〜0.4）では、半透明の 1 色だけではコントラスト 3:1 に届かない。不透明度を上げる・縁取りを足す案は採らない（悠太さんの決定）。</p></div></section>
 <section><h2>Do / Don't</h2><div class="dd"><div><h3>Do</h3><ul class="p"><li>背景は bone（ダークは #0e0e0e の地に光を重ねる。ソリッドは #141413）、カード／ペインは surface（ダークは #1c1c1a）、区切りは border。真っ黒 #000 は使わない</li><li>主操作は accent（インク色）で示す</li><li>プリズムはロゴとキービジュアルだけに</li><li>状態はアイコン＋文言＋くすんだ状態色で伝える</li><li>ライト / ダーク両方で確認する</li></ul></div><div><h3>Don't</h3><ul class="p"><li>ボタン・リンク・フォームにプリズムを使う</li><li>鮮やかな赤・緑などの原色を状態色に使う</li><li>プロダクトごとに独自パレットを作る</li><li>ページ背景に真っ黒 #000 / #000000 を直置きする（ダークは --bone = #141413）</li><li>OS／ブラウザ標準のままのスイッチ・スライダーを出す（ガイドの見た目に合わせる）</li><li>mute を本文の長文に使う（コントラスト不足）</li><li>色だけで意味を伝える</li></ul></div></div></section>
 <section id="product-names" class="nm"><h2>製品の名前 Product names</h2><p class="sub">有料の仕事ツールの頭の名前は <strong>Nefos</strong>（2026-11-18 決定）。</p>
 <div class="nm-list">
@@ -309,7 +311,7 @@ box-shadow: inset 0 1px 0 var(--surface-soft-highlight);</pre>
 <li>コントロールは Iconoir（sun-light / half-moon / computer）のセグメント。<strong>キーボードで操作できる</strong>：Tab で入り、←→（↑↓・Home・End）で移動、Space / Enter で選択。選択中は <code>aria-pressed="true"</code>。プリズム色や OS 標準コントロールの直出しはしない。狭い幅（≤480px）ではアイコンのみ（ラベルは読み上げ用に残す）</li>
 <li>色のクロスフェードは付けない（<code>prefers-reduced-motion: reduce</code> に関係なく、切替の瞬間は transition を止めて即時に切り替える）。付ける場合もホバー相当（≤180ms）の静かな変化に留め、reduced-motion では色アニメなし</li>
 <li>保存キーはプロダクトの名前空間で決めてよい。このガイドは <code>ousiass-theme</code>（ガイド用）を使う。旧デモ用の <code>theme</code> / <code>oth</code> に合わせる必要はない</li></ul></div>
-<div class="alt"><span class="tag">参考</span>保存先をクッキー等にする案（同一オリジンのローカル保存であることだけを規定する）。</div>
+<div class="alt"><p><span class="tag">参考</span>保存先をクッキー等にする案（同一オリジンのローカル保存であることだけを規定する）。</p></div>
 <div class="rec" id="theme-forms"><span class="tag">推奨案</span><strong>幅が足りないときの形：アイコンだけ／縦積み／文字付き横並びを、置く場所で使い分ける</strong>
 <ul class="p"><li><strong>決定済み:</strong> 「アイコンだけ」と「縦積み」の<strong>両方を定義し、置く場所で使い分ける</strong>こと自体は悠太さんの決定。下の使い分けの基準と数値の閾値は推奨案（未確定）</li>
 <li>3 形とも同じ 3 モード・同じ <code>theme.js</code> の契約（<code>[data-theme-control]</code> 内の <code>[data-set-theme]</code>・<code>aria-pressed</code>・保存キー <code>ousiass-theme</code>）。<code>role="radiogroup"</code> にはせず、<code>role="group"</code> + <code>aria-pressed</code> のまま。キーボードも同じ（Tab で入り、Space / Enter で選択、←→↑↓・Home・End で移動）</li>
@@ -484,7 +486,7 @@ box-shadow: inset 0 1px 0 var(--surface-soft-highlight);</pre>
 <section id="p3"><h2>UI部品 P3</h2><p class="sub">地図、リッチテキスト、動画プレイヤー、コードエディタ。独自ウィジェット（各プロダクト専用）は案件ガイドへ — 共通ガイドに発明しない。ガイドにない部品は使わない。<a href="tokens-preview.html#p3">ライブ見本を見る →</a></p></section>
 
 </main>
-<footer>色: 確定（2026-11-05）。文字: フォント確定（A）、サイズスケール確定。フォント: Sora / Noto Sans JP / JetBrains Mono（SIL OFL, Google Fonts）。</footer></div><div id="toast" role="status"></div>
+<footer><p>色: 確定（2026-11-05）。文字: フォント確定（A）、サイズスケール確定。フォント: Sora / Noto Sans JP / JetBrains Mono（SIL OFL, Google Fonts）。</p></footer></div><div id="toast" role="status"></div>
 <script>
 let toastTimer,toastClearTimer;
 function hideToast(){
