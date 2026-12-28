@@ -54,4 +54,10 @@ rs_ok=1; for d in 'font-weight:600' 'letter-spacing:normal' 'margin:0'; do print
 [ "$rs_ok" = 1 ] && ok 'ウェイト・字間・margin リセットが役割クラス側' || ng 'リセットが役割クラス側にない'
 has "$prev" '\.adm h[1-6]' && ng '.adm にタグ要素セレクタが残っている' || ok '.adm にタグ要素セレクタなし'
 
+# (6) 日本語の行長（続けて読む本文の 1 行）は全角 35〜45 字
+insec '#typography: 日本語の行長は全角 35〜45 字' typography '日本語の行長（続けて読む本文の 1 行）は全角 35〜45 字'
+insec '#typography: 行長の CSS は max-width 35em〜45em' typography '<code>max-width: 35em</code>〜<code>45em</code>'
+insec '#typography: 行間と行長は「行間と行長」の見出しの下（ウェイトの下に置かない）' typography '<h3 class="h">行間と行長</h3><ul class="p"><li>日本語の長文は行間 1\.8 前後</li><li>日本語の行長'
+notinsec '#typography: 「ウェイト」の列に行間・行長を残さない' typography '<h3 class="h">ウェイト</h3>.*(行間|行長)'
+
 finish
