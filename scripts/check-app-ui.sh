@@ -245,7 +245,7 @@ notchk 'Light 側にトーストのガラスを足していない（[data-theme=
 chk 'トーストの見た目の文: Light は ink 地に bone 文字・Dark はガラス（#app-ui の 4・backdrop-filter がなければ不透明の --surface #1c1c1a に --ink 字）' '見た目：高さ 40 / ピル / Light は ink 地に bone 文字。Dark はガラス（<a href="#app-ui-glass">#app-ui の 4</a>。<code>backdrop-filter</code> がなければ不透明の <code>--surface</code> <code>#1c1c1a</code> に <code>--ink</code> 字）' "$prev"
 chk 'Dark の静止見本 .tst（.tst.zst を含む）は #toast と同じガラス・フォールバックは不透明の --surface に縁とハイライト' '^\[data-theme=dark\] \.tst\{background:rgba\(20, 20, 18, 0\.42\);-webkit-backdrop-filter:blur\(28px\) saturate\(1\.7\);backdrop-filter:blur\(28px\) saturate\(1\.7\);border:1px solid rgba\(255, 255, 255, 0\.18\);box-shadow:inset 0 1px 0 rgba\(255, 255, 255, 0\.28\), 0 12px 32px rgba\(0, 0, 0, 0\.35\);color:var\(--ink\)\}@supports not \(\(backdrop-filter:blur\(1px\)\) or \(-webkit-backdrop-filter:blur\(1px\)\)\)\{\[data-theme=dark\] \.tst\{background:var\(--surface\);border-color:var\(--surface-border\);box-shadow:inset 0 1px 0 var\(--surface-highlight\),var\(--shadow-modal\)\}\}' "$prev"
 notchk 'Light の .tst は ink の塗り・bone の文字のまま（[data-theme=light] .tst を足していない）' '\[data-theme=light\] \.tst' "$prev"
-glassrule='浮かぶガラス（ポップオーバー・トースト・上のバー・ナビ）の下が写真・映像・白い資料になりうる画面では、その部品を不透明の <code>--surface</code> <code>#1c1c1a</code>（縁 <code>--surface-border</code>・ハイライト <code>--surface-highlight</code>）にする。白い内容の上のモーダルと同じ扱い。ガラスの濃さを上げる・縁取りを足す・スクリムを敷く、はしない'
+glassrule='浮かぶガラス（ポップオーバー・トースト・上のバー・ナビ・フローティングツールバー）の下が写真・映像・白い資料になりうる画面では、その部品を不透明の <code>--surface</code> <code>#1c1c1a</code>（縁 <code>--surface-border</code>・ハイライト <code>--surface-highlight</code>）にする。白い内容の上のモーダルと同じ扱い。ガラスの濃さを上げる・縁取りを足す・スクリムを敷く、はしない'
 inau '規定: 下が写真・映像・白い資料になりうる浮かぶガラスは不透明の --surface（濃さを上げる・縁取り・スクリムは不可）' "$glassrule"
 chk '見本の規定: 下が写真・映像・白い資料になりうる浮かぶガラスは不透明の --surface（濃さを上げる・縁取り・スクリムは不可）' "$glassrule" "$prev"
 inau '規定: 白い下地の上の浮かぶガラスでは --ink 2.74:1（7:1 に届かず、不透明の --surface にする）' '白い下地の上の浮かぶガラス.*<code>--ink</code> が 2\.74:1 しか出ず.*不透明の <code>--surface</code> にする'
@@ -372,10 +372,17 @@ inau '規定: Dark の面は三段・枠なしの一色の面を使わない（�
 inau '規定: ソフトガラスの 4 値（--surface-soft .55・blur(20px) saturate(1.4)・縁 .10・ハイライト .05）' '<code>background: var\(--surface-soft\)</code>（<code>--surface-soft</code> = <code>rgba\(20, 20, 18, \.55\)</code>）・<code>backdrop-filter: blur\(20px\) saturate\(1\.4\)</code>・縁 <code>border: 1px solid var\(--surface-soft-border\)</code>（<code>--surface-soft-border</code> = <code>rgba\(255, 255, 255, \.10\)</code>）・上辺のハイライト <code>box-shadow: inset 0 1px 0 var\(--surface-soft-highlight\)</code>（<code>--surface-soft-highlight</code> = <code>rgba\(255, 255, 255, \.05\)</code>）'
 inau '規定: 不透明は文字がびっしり詰まった面と白い中身の上のモーダル・縁 .08・ハイライト .04' '\(3\) <strong>不透明</strong>（ターミナル・ログ・コード・長い表・メール本文など文字がびっしり詰まった面と、白い中身の上のモーダル。塗りは <code>--surface</code> <code>#1c1c1a</code>）は、塗りをそのまま、縁 <code>border: 1px solid var\(--surface-border\)</code>（<code>--surface-border</code> = <code>rgba\(255, 255, 255, \.08\)</code>）と上辺のハイライト <code>box-shadow: inset 0 1px 0 var\(--surface-highlight\)</code>（<code>--surface-highlight</code> = <code>rgba\(255, 255, 255, \.04\)</code>）'
 inau '規定: ソフトガラスは浮いてるガラスより濃く、縁も弱くする' '<strong>ソフトガラスは浮いてるガラスより濃く、縁も弱くする</strong>（塗り \.55 は \.42 より濃く、縁 \.10 は \.18 より、ハイライト \.05 は \.28 より弱い。影は浮いてるガラスだけで、ソフトガラスには付けない）'
-inau '規定: 不透明を使うのは文字が詰まった面だけ' '<strong>不透明を使うのは文字が詰まった面だけ</strong>。一覧・カード・パネルを不透明にしない'
+floatex='下が写真・映像・白い資料になりうる画面で浮かぶものは例外で、不透明'
+inau '規定: 一覧・カード・パネルは不透明にしない（下が写真・映像・白い資料になりうる浮かぶものは例外）' "<strong>一覧・カード・パネルは不透明にしない</strong>（$floatex。下の「4」）"
+inau '規定: Dark の Do も一覧・カードは不透明にしない（浮かぶものは例外）' "一覧・カードはソフトガラスで、不透明にしない。$floatex"
+n=$(printf '%s\n' "$pv" | grep -o "一覧・カード・パネルは不透明にしない（$floatex）" | wc -l | tr -d ' ')
+[ "$n" = 2 ] && ok '見本の規定: 面の節の 2 か所（ルール・箇条書き）も一覧・カード・パネルは不透明にしない（浮かぶものは例外）' || ng "見本の面の節の「不透明にしない（例外）」が 2 か所でない（$n）"
+for f in "$idx" "$prev"; do
+  notchk "$(basename "$f"): 例外と食い違う「不透明は文字が詰まった面だけ」を残さない" '不透明(を使うの)?は文字が詰まった面だけ' "$f"
+done
 inau '規定: ソフトガラスも @supports not で #1c1c1a に縁とハイライトの形に落とす' 'ソフトガラスも <code>@supports not \(backdrop-filter: …\)</code> で、<code>#1c1c1a</code> に <code>--surface-border</code> と <code>--surface-highlight</code> を付けた形に落とす'
 inau '規定: ソフトガラス上の文字のコントラスト（光の中心の合成後 #1a1a19 で --ink 17.42・--mute 5.13・選択行の --mute-on-soft 5.24）' 'ソフトガラス（\.55）の上は、右上の光の中心（<code>#212121</code>）に重ねた <code>#1a1a19</code> で <code>--ink</code> 17\.42:1・<code>--mute</code> 5\.13:1.*選択行（<code>#2a2a2a</code>）の上の <code>--mute-on-soft</code> は 5\.24:1'
-inau '規定: Dark の Don'"'"'t に一覧・カード・パネルを不透明にしない' 'Dark で、一覧・カード・パネルを不透明にする（不透明は文字が詰まった面だけ）'
+inau '規定: Dark の Don'"'"'t に一覧・カード・パネルを不透明にしない（浮かぶものは例外）' "Dark で、一覧・カード・パネルを不透明にする（$floatex）"
 inau '規定: 行には縁を付けない（ホバー #262624・選択 #2a2a2a は値も変えない）' '<strong>行には縁を付けない。</strong>行のホバー <code>--row-hover</code> <code>#262624</code>・選択 <code>--accent-soft</code> <code>#2a2a2a</code> は値も変えない'
 inau '規定: ソフトガラスの上でも行のホバー #262624・選択 #2a2a2a のまま（沈まない）' 'ソフトガラスの上でも同じ。ソフトガラスは地と同じか少し暗いので、行は不透明の面の上より沈まない'
 nottext '規定: ソフトガラス上の行の置き換え値（ホバー .07・選択 .09）を残さない' "$au" 'ホバー <code>rgba\(255, 255, 255, \.07\)</code>'
@@ -385,7 +392,7 @@ inau '規定: 不透明のモーダル（backdrop-filter がない環境・白�
 inau '規定: ガラスを落とした不透明の面にも縁とハイライト' '落とした面にも縁 <code>--surface-border</code> とハイライト <code>--surface-highlight</code> を付ける'
 intext '規定の CSS: 不透明の面の縁とハイライト' "$au1" '--surface-border: rgba\(255, 255, 255, \.08\);.*--surface-highlight: rgba\(255, 255, 255, \.04\);.*border: 1px solid var\(--surface-border\);.*box-shadow: inset 0 1px 0 var\(--surface-highlight\);'
 intext '見本の CSS: 不透明の面の縁とハイライト・フォールバックにも同じ縁' "$pv1" '--surface-border: rgba\(255, 255, 255, \.08\);.*--surface-highlight: rgba\(255, 255, 255, \.04\);.*border: 1px solid var\(--surface-border\);.*box-shadow: inset 0 1px 0 var\(--surface-highlight\);.*\.glass \{ background: var\(--surface\); border-color: var\(--surface-border\);'
-inpv '見本の規定: Dark は三段（ソフトガラス .55・.10・.05／不透明 .08・.04）・ソフトガラスは浮いてるガラスより濃く縁も弱い・不透明は文字が詰まった面だけ・行には縁を付けない' '<strong>Dark は、枠なしの一色の面を使わない。面は三段。</strong>.*<code>--surface-soft</code> <code>rgba\(20, 20, 18, \.55\)</code>.*<code>--surface-soft-border</code> <code>rgba\(255, 255, 255, \.10\)</code>.*<code>--surface-soft-highlight</code> <code>rgba\(255, 255, 255, \.05\)</code>.*<code>--surface-border</code> <code>rgba\(255, 255, 255, \.08\)</code>.*<code>--surface-highlight</code> <code>rgba\(255, 255, 255, \.04\)</code>.*ソフトガラスは浮いてるガラスより濃く、縁も弱くする。不透明を使うのは文字が詰まった面だけ.*行（ホバー <code>#262624</code>・選択 <code>#2a2a2a</code>）には縁を付けない'
+inpv '見本の規定: Dark は三段（ソフトガラス .55・.10・.05／不透明 .08・.04）・ソフトガラスは浮いてるガラスより濃く縁も弱い・一覧・カード・パネルは不透明にしない（浮かぶものは例外）・行には縁を付けない' '<strong>Dark は、枠なしの一色の面を使わない。面は三段。</strong>.*<code>--surface-soft</code> <code>rgba\(20, 20, 18, \.55\)</code>.*<code>--surface-soft-border</code> <code>rgba\(255, 255, 255, \.10\)</code>.*<code>--surface-soft-highlight</code> <code>rgba\(255, 255, 255, \.05\)</code>.*<code>--surface-border</code> <code>rgba\(255, 255, 255, \.08\)</code>.*<code>--surface-highlight</code> <code>rgba\(255, 255, 255, \.04\)</code>.*ソフトガラスは浮いてるガラスより濃く、縁も弱くする。一覧・カード・パネルは不透明にしない（下が写真・映像・白い資料になりうる画面で浮かぶものは例外で、不透明）.*行（ホバー <code>#262624</code>・選択 <code>#2a2a2a</code>）には縁を付けない'
 intext '見本の表: --surface-border・--surface-highlight の行（Light はなし・Dark は .08 / .04）' "$pv1" '<code>--surface-border</code></td><td data-label="Light">なし.*data-hex="rgba\(255,255,255,\.08\)".*<code>--surface-highlight</code></td><td data-label="Light">なし.*data-hex="rgba\(255,255,255,\.04\)"'
 chk 'index のコアトークンに --surface-border の見本' '<code class="tok">--surface-border</code>' "$idx"
 chk 'index のコアトークンに --surface-highlight の見本' '<code class="tok">--surface-highlight</code>' "$idx"
