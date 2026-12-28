@@ -5,7 +5,7 @@
 # 横スクロール・リンク先と id の重複）を、Light / Dark × 1280px / 375px で測る。
 # あわせて、Tab 巡回のフォーカスリング（実際のキー操作で止まる要素の幅・色・offset）、#toast の a11y ツリーと本文の出し入れ、
 # index.html の可視テキストのウェイト・サイズの全走査、一部選択（indeterminate）の描画を測る。
-# index.html の本文の行長（1280px で最長の行が 35〜45em。表・コード・図・見本・見出し・ナビは対象外）も測る。
+# index.html の本文の行長（1280px で最長の行が 35〜45em。表・コード・図・見本・見出し・ナビは対象外）と、説明文の <p> の max-width 45em も測る。
 # 狭い幅（360px・320px）での文字付き .seg のカードからのはみ出しと、forced-colors での描画も測る。
 # index.html は、状態色の見本 .st span の文字が地の混色込みで 4.5:1 以上（#84）も測る。tokens-preview.html は、除外なしの横スクロール（#6）、
 # .z-stack の文字のコントラスト（#85）、ホバー中の行のコントラスト（#90）、ページ先頭から Tab で回した button のフォーカスリング幅（#89・#92。停止数 300 以上。
@@ -251,7 +251,12 @@ const MEASURE_INDEX = `(() => { ${PAGE_LIB}
       if (em > 45.05) tooLong[sel(e) + ' ' + Math.round(em) + 'em (#' + (e.closest('section[id]')?.id || '') + ')'] = 1;
     }
   }
-  return { badSize: Object.keys(badSize), badWeight: Object.keys(badWeight), longest, tooLong: Object.keys(tooLong) };
+  // 説明文の <p> は、今の幅で 45em に届かなくても max-width 45em を持つ（上の行長の測定は .grid のカードを見ないので、computed の値で確かめる）。
+  // 表・図・見本（.tbox・.sgrid）の中は対象外
+  const uncapped = [...document.querySelectorAll('p')]
+    .filter(e => !e.closest('table,figure,.tbox,.sgrid') && parseFloat(getComputedStyle(e).maxWidth) !== 45 * parseFloat(getComputedStyle(e).fontSize))
+    .map(e => sel(e.parentElement) + '>' + sel(e) + ' (#' + (e.closest('section[id]')?.id || '') + ')');
+  return { badSize: Object.keys(badSize), badWeight: Object.keys(badWeight), longest, tooLong: Object.keys(tooLong), uncapped };
 })()`;
 
 // tokens-preview.html の見本
@@ -523,6 +528,7 @@ const list = (arr, f, n = 4) => arr.filter(x => !f(x)).slice(0, n).map(({ s, ...
             t(`${tag}: #65 可視テキストの font-size がスケールと規定の例外だけ（12〜16・18・24・28・32・40・56。18.72px の既定の h3 を残さない）`, m.badSize.length === 0, m.badSize.slice(0, 4).join(' | '));
             t(`${tag}: #66 可視テキストの font-weight が 300・400・600 だけ（700 の既定の th・h3 を残さない）`, m.badWeight.length === 0, m.badWeight.slice(0, 4).join(' | '));
             if (width === 1280) t(`${tag}: 本文の行長は最長で 35〜45em（表・コード・図・見本は対象外）`, m.tooLong.length === 0 && Object.values(m.longest).every(x => x >= 35), m.tooLong.slice(0, 4).join(' | ') || Object.entries(m.longest).map(([q, x]) => `${q} ${x.toFixed(1)}em`).join(' / '));
+            if (width === 1280) t(`${tag}: 説明文の <p> はすべて max-width 45em（表・図・見本の中は対象外）`, m.uncapped.length === 0, `${m.uncapped.length} 件 ${m.uncapped.slice(0, 4).join(' | ')}`);
             // #84: 状態色の見本（.st span）は、文字色（状態色）を、地の混色（currentColor の薄い地）の上に置いた実際の見た目で AA 4.5:1 以上
             const st = await page.ev(`(() => { ${PAGE_LIB}
               const rgba = s => { const n = s.match(/-?\\d*\\.?\\d+(?:e-?\\d+)?/g).map(Number), k = s.startsWith('color(') ? 255 : 1; return { c: n.slice(0, 3).map(v => v * k), a: n.length > 3 ? n[3] : 1 }; };
