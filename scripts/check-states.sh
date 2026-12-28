@@ -49,6 +49,8 @@ for f in "$idx" "$prev"; do
   chk "$(basename "$f"): --border の説明はページの区切り" '>ページの区切り（入力欄・カード・表・サブナビ・バナーには使わない）</p>' "$f"
   ! has "$f" '入力欄の枠・ページの区切り' && ok "$(basename "$f"): --border を入力欄の枠と説明しない" || ng "$(basename "$f"): --border を入力欄の枠と説明している"
 done
+chk 'index.html: --border-field の色見本の塗り'          'style="--l:#86868a;--d:#6b6b6e"></div><div class="meta"><code class="tok">--border-field</code>' "$idx"
+chk 'tokens-preview.html: --border-field の色見本の塗り' '<span style="background:#86868a"></span><span style="background:#6b6b6e"></span></div><code>--border-field</code>' "$prev"
 insec '入力欄の状態: 枠・hover・focus-visible・エラー・disabled' states '入力欄.*<code>--border-field</code>.*hover で <code>--mute</code>.*focus-visible は <code>--focus</code> リング.*エラーは枠 <code>--danger</code>.*disabled は <code>\.4</code>'
 chk 'tokens-preview: 素の input の枠は --border-field'     '^:focus-visible\{.*input\{[^}]*border:1px solid var\(--border-field\)' "$prev"
 chk 'tokens-preview: セレクトのトリガの枠は --border-field' '^#states \.selbtn\{[^}]*border:1px solid var\(--border-field\)' "$prev"

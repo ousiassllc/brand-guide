@@ -177,12 +177,13 @@ const MEASURE_COMMON = `(() => { ${PAGE_LIB}
   return out;
 })()`;
 
-// 入力欄（検索・テキスト・テキストエリア・select・タグ欄）の静止時の枠は --border-field（エラーと固定表示の focus は除く）
+// 入力欄（検索・テキスト・テキストエリア・select・タグ欄）の静止時の枠は --border-field。
+// エラー・固定表示の focus と、外側の箱が枠を持つ中の input（タグ欄・コマンドパレット）は除く
 const MEASURE_FIELDS = `(() => { ${PAGE_LIB}
   const SKIP = ['checkbox', 'radio', 'range', 'hidden', 'button', 'submit', 'reset', 'file', 'color', 'image'];
   const token = colorOf('color', 'var(--border-field)');
   const fields = [...document.querySelectorAll('input,select,textarea,.selbtn,.tags')]
-    .filter(e => (e.matches('.selbtn,.tags') || !SKIP.includes(e.type)) && rendered(e) && !e.matches('.bad,.is-focus,:focus') && getComputedStyle(e).borderTopWidth !== '0px')
+    .filter(e => (e.matches('.selbtn,.tags') || !SKIP.includes(e.type)) && rendered(e) && !e.matches('.bad,.is-focus,:focus,.tags input,.cmdk-hd input'))
     .map(e => ({ s: sel(e), bw: getComputedStyle(e).borderTopWidth, bc: String(rgb(getComputedStyle(e).borderTopColor)) }));
   return { token: String(token), fields };
 })()`;
