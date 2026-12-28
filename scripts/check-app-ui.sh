@@ -91,7 +91,7 @@ chk 'サブナビ .tabs は選択が surface-sel のピル'        '\.tabs butto
 chk 'サブナビ .tabs はピル・15px / 600'                 '\.tabs button\{[^}]*font:600 15px[^}]*border-radius:var\(--r-pill\)' "$prev"
 chk '縦のナビ .nv a はピル・15px / 600'                 '#states \.nv a\{[^}]*border-radius:var\(--r-pill\)[^}]*font-size:15px;font-weight:600' "$prev"
 chk 'バナー .bn .in は surface-sel・角 16・枠線なし'     '#states \.bn \.in\{[^}]*border-radius:var\(--r-card\);background:var\(--surface-sel\)' "$prev"
-chk '入力欄の枠は残す（.ui .fld）'                      '^\.ui \.fld\{[^}]*border:1px solid var\(--border\)' "$prev"
+chk '入力欄の枠は残す（.ui .fld。色は --border-field）' '^\.ui \.fld\{[^}]*border:1px solid var\(--border-field\)' "$prev"
 chk ':focus-visible の --focus の輪は残す'              '^:focus-visible\{outline:2px solid var\(--focus\)' "$prev"
 # 状態の見分け（背景色だけで示す部品が --surface-sel と同色にならない）
 chk '.sec のホバーは surface-sel に ink 8% を重ねる'        '\.sec:hover\{background:color-mix\(in srgb,var\(--ink\) 8%,var\(--surface-sel\)\)\}' "$prev"

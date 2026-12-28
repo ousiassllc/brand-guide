@@ -177,6 +177,42 @@ const MEASURE_COMMON = `(() => { ${PAGE_LIB}
   return out;
 })()`;
 
+// 入力欄（検索・テキスト・テキストエリア・select・タグ欄）の静止時の枠は --border-field。
+// エラー・固定表示の focus と、外側の箱が枠を持つ中の input（タグ欄・コマンドパレット）は除く
+const MEASURE_FIELDS = `(() => { ${PAGE_LIB}
+  const SKIP = ['checkbox', 'radio', 'range', 'hidden', 'button', 'submit', 'reset', 'file', 'color', 'image'];
+  const token = colorOf('color', 'var(--border-field)');
+  const fields = [...document.querySelectorAll('input,select,textarea,.selbtn,.tags')]
+    .filter(e => (e.matches('.selbtn,.tags') || !SKIP.includes(e.type)) && rendered(e) && !e.matches('.bad,.is-focus,:focus,.tags input,.cmdk-hd input'))
+    .map(e => ({ s: sel(e), bw: getComputedStyle(e).borderTopWidth, bc: String(rgb(getComputedStyle(e).borderTopColor)) }));
+  return { token: String(token), fields };
+})()`;
+
+// 入力欄の状態ごとの枠色。CDP で :hover / :focus を固定して測る（遷移は止めてから読む）
+async function measureFieldStates(page) {
+  const { s, ev } = page;
+  await ev(`(() => { const e = document.createElement('style'); e.id = 'no-transition'; e.textContent = '*{transition:none!important}'; document.head.appendChild(e); })()`);
+  await s('DOM.enable'); await s('CSS.enable');
+  const { root: doc } = await s('DOM.getDocument', { depth: 0 });
+  const HOVER = ['hover'], FOCUS = ['hover', 'focus', 'focus-visible'];
+  const out = [];
+  for (const [name, q, states, token] of [
+    ['text', '#f1', HOVER, '--mute'], ['textarea', '#f5', HOVER, '--mute'], ['select', '#f3', HOVER, '--mute'],
+    ['selbtn', '#states .selbtn', HOVER, '--mute'], ['tags', '#p1-tags', HOVER, '--mute'],
+    ['disabled', '#f4', HOVER, '--border-field'], ['error', '#f2', HOVER, '--danger'],
+    ['focus', '#f1', FOCUS, '--focus'], ['error+focus', '#f2', FOCUS, '--danger'],
+  ]) {
+    const { nodeId } = await s('DOM.querySelector', { nodeId: doc.nodeId, selector: q });
+    if (!nodeId) { out.push({ name, got: 'なし', want: token }); continue; }
+    await s('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: states });
+    const r = await ev(`(() => { ${PAGE_LIB} return { got: String(rgb(getComputedStyle(document.querySelector(${JSON.stringify(q)})).borderTopColor)), want: String(colorOf('color', 'var(${token})')) }; })()`);
+    out.push({ name, ...r });
+    await s('CSS.forcePseudoState', { nodeId, forcedPseudoClasses: [] });
+  }
+  await ev(`document.getElementById('no-transition').remove()`);
+  return out;
+}
+
 // reduced-motion で 100ms を超える transition / animation が残っていないか
 const MEASURE_MOTION = `(() => { ${PAGE_LIB}
   const ms = v => v.split(',').map(x => x.trim()).map(x => x.endsWith('ms') ? parseFloat(x) : parseFloat(x) * 1000);
@@ -499,6 +535,13 @@ const list = (arr, f, n = 4) => arr.filter(x => !f(x)).slice(0, n).map(({ s, ...
             const AT = [[22, '600', 1.35, 0.01], [16, '600', 1.5, 0.01], [15, '600', 1.5, 0.01], [14, '400', 1.7, 0.02], [13, '400', 1.6, 0.02]];
             t(`${tag}: #app-ui の文字 5 段（22/600/1.35/.01em・16/600/1.5/.01em・15/600/1.5/.01em・14/400/1.7/.02em・13/400/1.6/.02em）`, m.appTypes.length === 5 && m.appTypes.every((x, i) => !x.missing && x.fs === AT[i][0] && x.fw === AT[i][1] && Math.abs(x.lh - AT[i][2]) < 0.005 && Math.abs(x.ls - AT[i][3]) < 0.005), JSON.stringify(m.appTypes));
             t(`${tag}: 可視テキストのサイズが許容値 12・13・14・15・16・18・22・24・28・32・40・56（h1 の clamp）だけ（ブラウザ既定の h3 18.72px を残さない。例外は .bcnt の 11px）`, m.sizes.length === 0, m.sizes.slice(0, 4).join(' | '));
+            const fd = await page.ev(MEASURE_FIELDS), token = theme === 'dark' ? '107,107,110' : '134,134,138';
+            const fieldOk = x => x.bw === '1px' && x.bc === token;
+            t(`${tag}: 入力欄の枠が 1px --border-field（${theme === 'dark' ? '#6b6b6e' : '#86868a'}）`, fd.token === token && fd.fields.length >= 10 && all(fd.fields, fieldOk), list(fd.fields, fieldOk) || `${fd.fields.length} 個・token ${fd.token}`);
+            if (width === 1280) {
+              const st = await measureFieldStates(page);
+              t(`${tag}: 入力欄の状態の枠色（hover --mute・focus --focus・エラー --danger・disabled は hover でも --border-field）`, all(st, x => x.got === x.want), st.filter(x => x.got !== x.want).map(x => x.name + ' ' + x.got + ' != ' + x.want).join(' | ') || `${st.length} 状態`);
+            }
             const slider = await measureSlider(page);
             const rg = m.rng;
             const sliderOk = !!(slider && slider.track && slider.thumb && rg

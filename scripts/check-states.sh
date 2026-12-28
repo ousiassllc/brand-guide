@@ -41,6 +41,23 @@ chk 'tokens-preview: 同意チェック（.np-agree / .np-chk）は .chk と同�
 chk 'tokens-preview: データテーブルのチェックボックスは .chk と同じ見た目（OS 標準にしない）' '^\.chk input,[^{]*#p2 \.atable input\[type=checkbox\]\{appearance:none;width:18px' "$prev"
 ! has "$prev" 'accent-color:' && ok 'tokens-preview: accent-color だけに頼る標準コントロールがない' || ng 'tokens-preview: accent-color による標準コントロールが残っている'
 
+# 入力欄専用の枠トークン --border-field（#86868a / Dark #6b6b6e）。--border はページの区切りだけ
+for f in "$idx" "$prev"; do
+  chk "$(basename "$f"): :root の --border-field は #86868a"  '^:root[^{]*\{[^}]*--border-field:#86868a;' "$f"
+  chk "$(basename "$f"): Dark の --border-field は #6b6b6e"   '^\[data-theme=dark\]\{[^}]*--border-field:#6b6b6e;' "$f"
+  chk "$(basename "$f"): トークン一覧に --border-field の色見本と説明" 'data-hex="#86868a".*data-hex="#6b6b6e".*<p[^>]*>入力欄（検索・テキスト・テキストエリア・select）の枠。Light 白3\.63/bone3\.32/選択地3\.04、Dark surface3\.21/地3\.63</p>' "$f"
+  chk "$(basename "$f"): --border の説明はページの区切り" '>ページの区切り（入力欄・カード・表・サブナビ・バナーには使わない）</p>' "$f"
+  ! has "$f" '入力欄の枠・ページの区切り' && ok "$(basename "$f"): --border を入力欄の枠と説明しない" || ng "$(basename "$f"): --border を入力欄の枠と説明している"
+done
+chk 'index.html: --border-field の色見本の塗り'          'style="--l:#86868a;--d:#6b6b6e"></div><div class="meta"><code class="tok">--border-field</code>' "$idx"
+chk 'tokens-preview.html: --border-field の色見本の塗り' '<span style="background:#86868a"></span><span style="background:#6b6b6e"></span></div><code>--border-field</code>' "$prev"
+insec '入力欄の状態: 枠・hover・focus-visible・エラー・disabled' states '入力欄.*<code>--border-field</code>.*hover で <code>--mute</code>.*focus-visible は <code>--focus</code> リング.*エラーは枠 <code>--danger</code>.*disabled は <code>\.4</code>'
+insec '入力欄の状態: 選択中・ホバー中の行の上に置かない（行内編集だけ枠 --mute）' states '入力欄は選択中・ホバー中の行の上に置かない。行の中で編集させるときだけ、枠を <code>--mute</code> にする（#2a2a2a 上で 4\.22:1）'
+insec '#states: 見出しは入力欄を含む' states '<h2>ボタン・入力欄・スイッチ・ラジオの状態 States</h2>'
+chk 'tokens-preview: 素の input の枠は --border-field'     '^:focus-visible\{.*input\{[^}]*border:1px solid var\(--border-field\)' "$prev"
+chk 'tokens-preview: セレクトのトリガの枠は --border-field' '^#states \.selbtn\{[^}]*border:1px solid var\(--border-field\)' "$prev"
+chk 'tokens-preview: タグ欄の枠は --border-field'          '^#p1 \.tags\{[^}]*border:1px solid var\(--border-field\)' "$prev"
+
 # (2) 共通テーマ実装
 [ -f "$thm" ] && ok 'theme.js がある' || ng 'theme.js がない'
 # theme.js の動作（OS 追従・light/dark だけ保存・保存キー ousiass-theme）は scripts/check-theme.sh が実際に動かして確かめる（Issue #53）。
