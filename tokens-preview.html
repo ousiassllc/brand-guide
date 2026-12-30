@@ -45,14 +45,16 @@ pre{background:var(--bone);border-radius:var(--r-card);padding:16px;overflow:aut
 .chk input,#states .np-agree input,#states .np-chk input,#p2 .atable input[type=checkbox]{appearance:none;width:18px;height:18px;margin:0;padding:0;border:1px solid var(--mute);border-radius:var(--r-sm);background:var(--surface);display:grid;place-content:center;cursor:pointer;flex:none}
 .chk input[type=radio]{border-radius:var(--r-full)}
 .chk input:checked,#states .np-agree input:checked,#states .np-chk input:checked,#p2 .atable input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
-.chk input[type=checkbox]:checked::after,#states .np-agree input:checked::after,#states .np-chk input:checked::after,#p2 .atable input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:2px solid var(--bone);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.chk input[type=checkbox]:checked::after,#states .np-agree input:checked::after,#states .np-chk input:checked::after,#p2 .atable input[type=checkbox]:checked::after{content:"";width:9px;height:5px;border:2px solid var(--bone);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px);animation:chk-in var(--motion-fast) var(--ease-out)}
+@keyframes chk-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.chk input[type=checkbox]:checked::after,#states .np-agree input:checked::after,#states .np-chk input:checked::after,#p2 .atable input[type=checkbox]:checked::after{animation:none}}
 .chk input[type=radio]:checked::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--bone)}
 .chk input[type=checkbox]:indeterminate,#states .np-agree input:indeterminate,#states .np-chk input:indeterminate,#p2 .atable input[type=checkbox]:indeterminate{background:var(--accent);border-color:var(--accent)}
 .chk input[type=checkbox]:indeterminate::after,#states .np-agree input:indeterminate::after,#states .np-chk input:indeterminate::after,#p2 .atable input[type=checkbox]:indeterminate::after{content:"";width:9px;height:2px;background:var(--bone)}
 .chk input:focus-visible,.chk input.is-focus,#states .np-agree input:focus-visible,#states .np-chk input:focus-visible,#p2 .atable input[type=checkbox]:focus-visible,.sw2 input:focus-visible+span,.sw2 input.is-focus+span{outline:3px solid var(--focus);outline-offset:2px}
 .chk input:disabled,#states .np-agree input:disabled,#states .np-chk input:disabled,#p2 .atable input[type=checkbox]:disabled{opacity:.4}.chk:has(input:disabled){color:var(--mute);cursor:not-allowed}
 .sw2{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;margin:6px 16px 6px 0;font-weight:400;font-size:16px}.sw2 input{position:absolute;opacity:0}
-.sw2 span{width:36px;height:20px;border-radius:var(--r-full);background:var(--accent-soft);border:1px solid var(--border);position:relative;transition:background-color var(--motion-base) var(--ease-out),border-color var(--motion-base) var(--ease-out)}
+.sw2 span{width:36px;height:20px;border-radius:var(--r-full);background:var(--accent-soft);border:1px solid var(--mute);position:relative;transition:background-color var(--motion-base) var(--ease-out),border-color var(--motion-base) var(--ease-out)}
 .sw2 span::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 1px var(--border);transition:left var(--motion-base) var(--ease-out),background-color var(--motion-base) var(--ease-out)}
 .sw2 input:checked+span{background:var(--accent);border-color:var(--accent)}.sw2 input:checked+span::after{left:18px;background:var(--bone);box-shadow:none}
 .ui .btn{height:40px;padding:0 18px;border-radius:var(--r-pill);font:600 15px Sora,"Noto Sans JP";display:inline-flex;align-items:center;gap:8px}
@@ -582,36 +584,35 @@ box-shadow: inset 0 1px 0 var(--surface-soft-highlight);
 </section>
 <section class="ui" id="motion">
 <style>
-:root{--motion-fast:120ms;--motion-base:180ms;--motion-slow:280ms;--motion-fade-in:320ms;--motion-fade-out:240ms;--ease-out:cubic-bezier(0.2,0.8,0.2,1);--ease-in:cubic-bezier(0.4,0,1,1);--ease-in-out:cubic-bezier(0.4,0,0.2,1)}
+:root{--motion-fast:120ms;--motion-base:180ms;--motion-slow:280ms;--motion-fade-in:320ms;--motion-fade-out:240ms;--motion-shift:8px;--ease-out:cubic-bezier(0.2,0.8,0.2,1);--ease-in:cubic-bezier(0.4,0,1,1);--ease-in-out:cubic-bezier(0.4,0,0.2,1)}
 .mt{width:100%;border-collapse:collapse;font-size:14px}.mt th,.mt td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line-soft)}.mt th{font-size:12px;color:var(--mute);font-weight:600}
 .mbtn{border:0;background:var(--surface-sel);color:var(--ink);font:600 15px Sora,"Noto Sans JP";padding:10px 18px;border-radius:var(--r-pill);cursor:pointer;transition:background-color var(--motion-base) var(--ease-out),border-color var(--motion-base) var(--ease-out)}
 .mbtn:hover{background:color-mix(in srgb,var(--ink) 8%,var(--surface-sel))}.mbtn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.mfade{opacity:0;transform:translateY(8px);transition:opacity var(--motion-fade-out) var(--ease-in),transform var(--motion-fade-out) var(--ease-in)}.mfade.on{opacity:1;transform:none;transition:opacity var(--motion-fade-in) var(--ease-out),transform var(--motion-fade-in) var(--ease-out)}
+.mfade{opacity:0;transform:translateY(var(--motion-shift));transition:opacity var(--motion-fade-out) var(--ease-in),transform var(--motion-fade-out) var(--ease-in)}.mfade.on{opacity:1;transform:none;transition:opacity var(--motion-fade-in) var(--ease-out),transform var(--motion-fade-in) var(--ease-out)}
 .mstage{position:relative;height:180px;overflow:hidden;border-radius:var(--r-card);background:var(--bone)}
 .mscrim{position:absolute;inset:0;background:rgba(0,0,0,.32);opacity:0;pointer-events:none;transition:opacity var(--motion-slow) var(--ease-out)}
 .msheet{position:absolute;left:8px;right:8px;bottom:0;height:110px;background:var(--surface);border-radius:16px 16px 0 0;padding:16px;font-size:14px;transform:translateY(100%);transition:transform var(--motion-slow) var(--ease-out)}
 #mt-sh:checked~.mstage .mscrim{opacity:1}#mt-sh:checked~.mstage .msheet{transform:none}
-@media (prefers-reduced-motion:reduce){.mfade,.mfade.on{transform:none;transition:opacity 100ms linear}.mbtn{transition:none}#motion .msheet{transition:none}#motion .mscrim{transition:opacity 100ms linear}
+@media (prefers-reduced-motion:reduce){:root{--motion-shift:0px}.mfade,.mfade.on{transform:none;transition:opacity 100ms linear}.mbtn{transition:none}#motion .msheet{transition:none}#motion .mscrim{transition:opacity 100ms linear}
 .ripple-host .ripple{display:none!important}}
 .ripple-host{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
-.ripple{position:absolute;border-radius:50%;transform:scale(0);pointer-events:none;background:color-mix(in srgb,var(--ink) 22%,transparent);animation:ripple-fan var(--motion-slow) var(--ease-out) forwards}
-[data-theme=dark] .ripple{background:color-mix(in srgb,var(--ink) 28%,transparent)}
-.pri.ripple-host .ripple,.dan.ripple-host .ripple{background:color-mix(in srgb,var(--bone) 35%,transparent)}
-@keyframes ripple-fan{to{transform:scale(1);opacity:0}}
+.ripple{position:absolute;border-radius:50%;transform:scale(0);opacity:.24;pointer-events:none;background:currentColor;animation:ripple-fan var(--motion-slow) var(--ease-out) forwards}
+@keyframes ripple-fan{to{transform:scale(2);opacity:0}}
 </style>
 <h2 id="motion-draft">モーション Motion</h2>
-<p class="mute" style="font-size:14px">基本的に静かだけど動きがある。静か・短く・目的があるときだけ。フェードイン 320 / フェードアウト 240。派手な動き、バウンス、UI 上のプリズム（虹色）モーションは使わない。</p>
+<p class="mute" style="font-size:14px">基本的に静かだけど動きがある。静か・短く・目的があるときだけ。モーダル・シートの出現は 280 / 小さな出現のフェードイン 320 / フェードアウト 240。派手な動き、バウンス、UI 上のプリズム（虹色）モーションは使わない。</p>
 <h3 id="motion-tokens">トークン Tokens</h3>
 <div class="card" tabindex="0" role="region" aria-label="モーショントークンの一覧" style="padding:0;overflow:auto"><table class="mt"><thead><tr><th>トークン</th><th>値（ライブ）</th><th>用途</th></tr></thead><tbody>
-<tr><td class="mono">--motion-fast</td><td class="mono" data-v="--motion-fast"></td><td>フォーカスリング・小さな状態変化</td></tr>
+<tr><td class="mono">--motion-fast</td><td class="mono" data-v="--motion-fast"></td><td>フォーカスリング・小さな状態変化・チェックマークの出現（opacity のフェード）</td></tr>
 <tr><td class="mono">--motion-base</td><td class="mono" data-v="--motion-base"></td><td>ホバー（色・背景）・小さな状態変化</td></tr>
-<tr><td class="mono">--motion-slow</td><td class="mono" data-v="--motion-slow"></td><td>シート出現・モーダル出現（大きめ）・スクラム・リップル</td></tr>
-<tr><td class="mono">--motion-fade-in</td><td class="mono" data-v="--motion-fade-in"></td><td>フェードイン（出現）。やや緩やか 320ms＋ease-out</td></tr>
+<tr><td class="mono">--motion-slow</td><td class="mono" data-v="--motion-slow"></td><td>モーダル・シートの出現（スクリムも同じ 280ms・<code>--ease-out</code>）・リップル</td></tr>
+<tr><td class="mono">--motion-fade-in</td><td class="mono" data-v="--motion-fade-in"></td><td>トースト・アラートなど小さな出現のフェードイン。320ms＋ease-out（「300ms を超える UI トランジションは使わない」の例外）。モーダル・シートには使わない</td></tr>
+<tr><td class="mono">--motion-shift</td><td class="mono" data-v="--motion-shift"></td><td>出現・退出の移動量。8px、<code>prefers-reduced-motion: reduce</code> では 0px</td></tr>
 <tr><td class="mono">--motion-fade-out</td><td class="mono" data-v="--motion-fade-out"></td><td>フェードアウト（退出）。240ms＋ease-in</td></tr>
 <tr><td class="mono">--ease-in</td><td class="mono" data-v="--ease-in"></td><td>フェードアウト・退場用</td></tr>
 <tr><td class="mono">--ease-out</td><td class="mono" data-v="--ease-out"></td><td>出現・UI 全般（基本）</td></tr>
 <tr><td class="mono">--ease-in-out</td><td class="mono" data-v="--ease-in-out"></td><td>まれ（位置の往復など）。バウンス／スプリングは使わない</td></tr>
-<tr><td class="mono">リップル</td><td class="mono">280ms · ease-out</td><td>ボタン／クローズ押下時、クリック点から円がファンと広がる（インク薄め）</td></tr>
+<tr><td class="mono">リップル</td><td class="mono">280ms · ease-out</td><td>ボタン／クローズ押下時、クリック点から円がファンと広がる。直径の基準はボタンの長い辺（最大 96px）、<code>scale(0)</code> → <code>scale(2)</code>、不透明度 0.24 → 0、色は <code>currentColor</code>。種類やテーマで値を変えない</td></tr>
 </tbody></table></div>
 <h3 id="motion-demos">見本 Demos</h3>
 <div class="f2">
@@ -623,20 +624,20 @@ box-shadow: inset 0 1px 0 var(--surface-soft-highlight);
 <button type="button" class="ib gh ripple-host" aria-label="閉じる"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <p class="help">ボタンとクローズ（アイコンボタン）に共通。小さくファンっと広がって消える。</p></div>
-<div class="card"><span class="lbl">フェードイン／アウト（in 320ms · out 240ms）</span>
+<div class="card"><span class="lbl">小さな出現のフェードイン／アウト（in 320ms · out 240ms）</span>
 <div style="display:flex;gap:var(--gap-inline);flex-wrap:wrap;margin-bottom:8px">
 <button class="mbtn" id="mt-replay" type="button">フェードイン</button>
 <button class="mbtn" id="mt-fadeout" type="button">フェードアウト</button>
 </div>
 <div class="panel mfade on" id="mt-card" style="margin-top:4px;font-size:14px">カードが静かに現れます</div>
-<p class="help">出現は緩やか（320ms ease-out）、退出はやや短く（240ms ease-in）。移動は 8px。</p></div>
+<p class="help">小さな出現は緩やか（320ms ease-out）、退出はやや短く（240ms ease-in）。移動は <code>--motion-shift</code>（8px）。</p></div>
 <div class="card"><span class="lbl">シート（下から 280ms ＋ スクラムフェード）</span><input type="checkbox" id="mt-sh" hidden><label for="mt-sh" class="mbtn" style="display:inline-block;margin-bottom:12px">開く／閉じる</label>
 <div class="mstage"><label for="mt-sh" class="mscrim" style="pointer-events:auto"></label><div class="msheet"><div style="font-weight:600">共有</div><span class="mute">スクラムをクリックで閉じる</span></div></div><p class="help">CSS のみ。スクラムはオーバーレイと同時にフェード。</p></div>
 <div class="card"><span class="lbl">スピナー・進捗（既存のまま）</span><div style="display:flex;gap:10px;align-items:center"><span class="spin" role="status" aria-label="読み込み中"></span><span class="mute" style="font-size:14px">見た目・速度は Feedback 節の定義を維持</span></div></div>
 </div>
 <h3 id="motion-rules">ルール Rules</h3>
-<div class="two"><div class="card"><b>Do</b><ul class="ls"><li>状態の変化・出現/退出を伝えるときだけ動かす</li><li>opacity＋小さな移動（4–8px）を使う</li><li>ホバーは色/背景のみ ≤180ms、フォーカスは即時〜120ms</li><li>ボタン／クローズの押下は小さくリップル（円がファン）</li><li>フェードイン 320ms / フェードアウト 240ms。モーダル出現は slow 帯／シート：下から 280ms</li><li>スクラムはオーバーレイと一緒にフェード</li></ul></div>
-<div class="card"><b>Don’t</b><ul class="ls"><li>装飾だけのループ・視差・大きな移動</li><li>バウンス／スプリング、scale ポップ（使うなら最大 1.02）</li><li>UI 上のプリズム（虹色）モーション</li><li>300ms を超える UI トランジション</li><li>reduced-motion を無視する</li></ul></div></div>
+<div class="two"><div class="card"><b>Do</b><ul class="ls"><li>状態の変化・出現/退出を伝えるときだけ動かす</li><li>opacity＋小さな移動（4–8px）を使う</li><li>ホバーは色/背景のみ ≤180ms、フォーカスは即時〜120ms</li><li>ボタン／クローズの押下は小さくリップル（円がファン）</li><li>モーダル・シートの出現は <code>--motion-slow</code> 280ms・<code>--ease-out</code>（シートは下から）。スクラムも本体と一緒に同じ 280ms でフェード</li><li><code>--motion-fade-in</code> 320ms はトースト・アラートなど小さな出現用（「300ms を超える UI トランジションは使わない」の例外）。退出は <code>--motion-fade-out</code> 240ms・<code>--ease-in</code></li><li>ツールチップの退出はフェードせず、すぐ消す（退出 240ms の例外）</li><li>チェックボックスのチェックマークは <code>--motion-fast</code> 120ms の opacity のフェードで出す。拡大や線を描く動きは付けない。reduced-motion ではすぐ出す</li><li>モーダルの退出の実装方式（DOM の複製、Web Animations など）はガイドで決めない。見た目（240ms・<code>--ease-in</code>）を満たせば製品の自由</li></ul></div>
+<div class="card"><b>Don’t</b><ul class="ls"><li>装飾だけのループ・視差・大きな移動</li><li>バウンス／スプリング、scale ポップ（使うなら最大 1.02）</li><li>UI 上のプリズム（虹色）モーション</li><li>300ms を超える UI トランジション（<code>--motion-fade-in</code> 320ms の小さな出現は例外）</li><li>「実行中」を示す点のパルス（点は静止のまま、色と文言で示す。動きで示すときは<a href="#st-spinner">スピナー</a>）</li><li>reduced-motion を無視する</li></ul></div></div>
 <div class="note" style="margin-top:16px"><b>prefers-reduced-motion: reduce</b> — 装飾的な動き（移動・スライド）は無効化。必要な opacity フェードは ≤100ms またはなし。スピナーなど処理中表示は維持（回転は止め、先端のアークと <code>aria-busy</code> で処理中を残す。<a href="#st-spinner">スピナー</a>）。</div>
 <p style="margin-top:12px;font-size:14px">ガイドに定義のないモーションパターンも 「<strong>ガイドにないものは使わない</strong>」 の対象です。</p>
 <script>
@@ -750,7 +751,6 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
 #states .alt-t{font:600 14px/1.7 Sora,"Noto Sans JP",sans-serif}
 #states .pp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:var(--gap-grid)}#states .pp>*{min-width:0}
 #states .fld.f14{font-size:14px}@media (max-width:640px){#states .fld.f14{font-size:16px}}
-#states .sw2.offm span{border-color:var(--mute)}
 #states .tb40{display:flex;gap:4px}
 #states .tb40 button{height:40px;padding:0 var(--s-3);background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:var(--mute);font:600 15px Sora,"Noto Sans JP",sans-serif;cursor:pointer}
 #states .tb40 button:hover{color:var(--ink)}#states .tb40 button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
@@ -964,7 +964,7 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
 
 <h3 id="st-ripple">リップルの対象 / 非対象 Ripple targets <span class="tag">採用</span></h3>
 <div class="rp">
-<div class="card"><p class="st-h">対象（押下で円がファン・280ms）</p>
+<div class="card"><p class="st-h">対象（押下で円がファン・280ms・<code>currentColor</code> 0.24 → 0）</p>
 <div class="rpitem"><button type="button" class="btn pri">pri</button><button type="button" class="btn sec">sec</button><button type="button" class="btn ghost">ghost</button><button type="button" class="btn dan">dan</button><button type="button" class="ib gh" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>
 <div class="card"><p class="st-h">非対象（ホバーは色のみ・リップルなし）</p>
 <div class="rpitem"><a class="tl" href="#st-ripple">テキストリンク</a></div>
@@ -1027,7 +1027,7 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
 <div><p class="st-h">ラベル列（<code>--label-col</code> 72〜96px。この見本は 88）</p><div class="lblrow" style="margin-bottom:8px"><span class="lbl">名前</span><input class="fld" value="山田 花子" aria-label="名前"></div><div class="lblrow"><span class="lbl">メール</span><input class="fld" value="hanako@example.com" aria-label="メール"></div></div>
 <div><p class="st-h">タブ（高さ 40 / 左右 12 / 下線 2px）</p><div class="tb40" role="tablist" aria-label="タブの見本"><button type="button" role="tab" aria-selected="true">概要</button><button type="button" role="tab" aria-selected="false">設定</button><button type="button" role="tab" aria-selected="false">請求</button></div></div>
 <div><p class="st-h">トグル（pressed）／主ボタンのホバー</p><div class="tbr tx"><button type="button" class="btn sec sm tgl" id="tgl" aria-pressed="false">固定表示</button><button type="button" class="btn pri sm">主ボタン</button></div><p class="help">主ボタンのホバーは <code>--accent</code> を <code>--bone</code> へ 15%（opacity は使わない）。上の「ボタンの状態」の見本も同じ</p></div>
-<div><p class="st-h">スイッチ OFF（つまみ surface＋1px border／枠 mute 案）</p><label class="sw2"><input type="checkbox"><span></span>現行の枠（border）</label><br><label class="sw2 offm"><input type="checkbox"><span></span>枠を mute にする案</label><p class="help">OFF の枠 対 bone: border <span data-sw="border">-</span> / mute <span data-sw="mute">-</span>（非テキスト 3:1）</p></div>
+<div><p class="st-h">スイッチ OFF（つまみ surface＋1px border／トラックの枠 mute）</p><label class="sw2"><input type="checkbox"><span></span>OFF</label><p class="help">OFF の枠 mute 対 bone: <span data-sw="mute">-</span>（非テキスト 3:1）</p></div>
 <div><p class="st-h">ツールチップ（遅延 400ms・フォーカスは即時。<code>title</code> は使わない）</p><span class="tipw"><button type="button" class="ib" id="tipb" aria-label="設定" aria-describedby="tipt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg></button><span class="tp" id="tipt" role="tooltip" hidden>設定</span></span><p class="help">padding <code>--tip-pad-y</code> 6 / <code>--tip-pad-x</code> 10。トースト <code>--toast-duration</code> 3s / <code>--toast-duration-action</code> 5s</p></div>
 <div><p class="st-h">入力下の文字数カウンタ</p><input class="fld" id="cnt-in" value="" placeholder="20 字まで" aria-label="本文の文字数カウンタの見本" aria-describedby="cnt-st"><p class="help" id="cnt-st" role="status"><span class="mono14" style="font-size:12px" id="cnt-n">0</span> / 20</p></div>
 <div><p class="st-h">読み込み（中央にスピナー単体 → 2 秒以上は「読み込み中…」）</p><div class="ld"><span class="spin" role="status" aria-label="読み込み中"></span></div><div class="ld" style="margin-top:8px"><span class="spin" aria-hidden="true"></span><p>読み込み中…</p></div></div>
@@ -1121,7 +1121,7 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
     });
     const root=document.documentElement,t=document.querySelector('[data-cr=mos]');
     if(t)t.textContent=fmt(ratio(tokc(root,'--mute-on-soft'),tokc(root,'--accent-soft')));
-    const bone=tokc(root,'--bone');[['border','--border'],['mute','--mute']].forEach(([k,n])=>{const el=document.querySelector('[data-sw='+k+']'),r=ratio(tokc(root,n),bone);if(el)el.textContent=r.toFixed(2)+':1 '+(r>=3?'✓':'✗')});
+    const el=document.querySelector('[data-sw=mute]'),r=ratio(tokc(root,'--mute'),tokc(root,'--bone'));if(el)el.textContent=r.toFixed(2)+':1 '+(r>=3?'✓':'✗');
   }
   mos();document.addEventListener('themechange',mos);
   // ダイアログ
@@ -1223,9 +1223,9 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
 #p0 .dd-panel button.danger{color:var(--danger)}
 #p0 .dd-panel hr{border:0;border-top:1px solid var(--line-soft);margin:4px 0}
 #p0 .tip-wrap{position:relative;display:inline-flex}
-#p0 .tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--bone);font-size:12px;padding:6px 10px;border-radius:var(--r-sm);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity var(--motion-fade-in) var(--ease-out);z-index:var(--z-dropdown)}
-#p0 .tip-wrap:hover .tip{opacity:1;transition-delay:400ms}
-#p0 .tip-wrap button:focus-visible+.tip{opacity:1;transition-delay:0s}
+#p0 .tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--ink);color:var(--bone);font-size:12px;padding:6px 10px;border-radius:var(--r-sm);white-space:nowrap;opacity:0;pointer-events:none;z-index:var(--z-dropdown)}
+#p0 .tip-wrap:hover .tip{opacity:1;transition:opacity var(--motion-fade-in) var(--ease-out) 400ms}
+#p0 .tip-wrap button:focus-visible+.tip{opacity:1;transition:opacity var(--motion-fade-in) var(--ease-out)}
 #p0 .tip.alt{background:var(--surface);color:var(--ink);border:1px solid var(--line-soft)}
 #p0 .pop-host{position:relative;display:inline-block}
 #p0 .pop{position:absolute;top:calc(100% + 8px);left:0;width:260px;background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-lg);box-shadow:var(--shadow-modal);padding:14px;z-index:var(--z-dropdown);display:none}
@@ -1247,7 +1247,7 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
 #p0 .drawer-panel{transform:none!important;opacity:0;transition:opacity 100ms linear}
 #p0 .drawer-stage.open .drawer-panel{opacity:1}
 #p0 .drawer-scrim{transition:opacity 100ms linear}
-#p0 .tip{transition:opacity 100ms linear}
+#p0 .tip-wrap:hover .tip,#p0 .tip-wrap button:focus-visible+.tip{transition-duration:100ms;transition-timing-function:linear}
 #p0 .mnav-scrim{transition:opacity 100ms linear}
 #p0 .mnav-panel{transition:opacity 100ms linear,visibility 0s linear 100ms;transform:none}
 }
@@ -1356,7 +1356,7 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
       <span class="tip-wrap"><button type="button" class="btn sec sm" aria-describedby="p0-tip1">Inverse</button><span class="tip" id="p0-tip1" role="tooltip">保存済みです</span></span>
       <span class="tip-wrap"><button type="button" class="btn ghost sm" aria-describedby="p0-tip2">Surface</button><span class="tip alt" id="p0-tip2" role="tooltip">補足テキスト</span></span>
     </div>
-    <p class="help">12px / pad 6×10 / r-sm / fade-in 320ms。hover は 400ms 遅らせ、キー操作の focus-visible は即時。対話UIは置かない（ボタン・リンク禁止）。</p>
+    <p class="help">12px / pad 6×10 / r-sm / fade-in 320ms・退出はすぐ消す。hover は 400ms 遅らせ、キー操作の focus-visible は即時。対話UIは置かない（ボタン・リンク禁止）。</p>
   </div>
   <div class="card">
     <span class="lbl">Popover（タイトル＋アクション）</span>
@@ -1501,7 +1501,7 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
       if(el.getAttribute('aria-busy')==='true') return;
       if(e.button!=null && e.button!==0) return;
       const r=el.getBoundingClientRect();
-      const size=Math.ceil(Math.hypot(r.width,r.height)*2);
+      const size=Math.min(Math.max(r.width,r.height),96);
       const x=e.clientX-r.left-size/2, y=e.clientY-r.top-size/2;
       const span=document.createElement('span');
       span.className='ripple';
@@ -1801,7 +1801,7 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
       if(el.getAttribute('aria-busy')==='true') return;
       if(e.button!=null && e.button!==0) return;
       const r=el.getBoundingClientRect();
-      const size=Math.ceil(Math.hypot(r.width,r.height)*2);
+      const size=Math.min(Math.max(r.width,r.height),96);
       const x=e.clientX-r.left-size/2, y=e.clientY-r.top-size/2;
       const span=document.createElement('span');
       span.className='ripple';
@@ -2202,7 +2202,7 @@ document.getElementById('mt-fadeout').onclick=()=>c.classList.remove('on');
       if(el.getAttribute('aria-busy')==='true') return;
       if(e.button!=null && e.button!==0) return;
       const r=el.getBoundingClientRect();
-      const size=Math.ceil(Math.hypot(r.width,r.height)*2);
+      const size=Math.min(Math.max(r.width,r.height),96);
       const x=e.clientX-r.left-size/2, y=e.clientY-r.top-size/2;
       const span=document.createElement('span');
       span.className='ripple';
@@ -2456,7 +2456,7 @@ document.querySelectorAll('.scrim').forEach(sc=>{
       if(el.getAttribute('aria-busy')==='true') return;
       if(e.button!=null && e.button!==0) return;
       const r=el.getBoundingClientRect();
-      const size=Math.ceil(Math.hypot(r.width,r.height)*2);
+      const size=Math.min(Math.max(r.width,r.height),96);
       const x=e.clientX-r.left-size/2;
       const y=e.clientY-r.top-size/2;
       const span=document.createElement('span');

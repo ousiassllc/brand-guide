@@ -94,11 +94,11 @@ done
 chk 'tokens-preview: モバイルナビのドロワーは role=dialog・aria-modal' 'id="p0-mnav-panel" role="dialog" aria-modal="true"' "$prev"
 chk 'tokens-preview: モバイルナビのドロワー幅の上限は 320px' '#p0 \.mnav-panel\{[^}]*width:78%;max-width:320px' "$prev"
 chk 'tokens-preview: モバイルナビの出入りは opacity＋8px の移動' '#p0 \.mnav-panel\{[^}]*opacity:0;[^}]*transform:translateX\(-8px\)' "$prev"
-chk 'tokens-preview: #76 P0 の Tooltip は hover だけ 400ms 遅らせる（transition-delay は表示側の規則だけ）' '#p0 \.tip-wrap:hover \.tip\{opacity:1;transition-delay:400ms\}' "$prev"
-chk 'tokens-preview: #76 P0 の Tooltip は :focus-visible のときだけ即時（マウスクリックだけのフォーカスでは出さない）' '#p0 \.tip-wrap button:focus-visible\+\.tip\{opacity:1;transition-delay:0s\}' "$prev"
+chk 'tokens-preview: #76 P0 の Tooltip は hover だけ 400ms 遅らせる（遅延と transition は表示側の規則だけ）' '#p0 \.tip-wrap:hover \.tip\{opacity:1;transition:opacity var\(--motion-fade-in\) var\(--ease-out\) 400ms\}' "$prev"
+chk 'tokens-preview: #76 P0 の Tooltip は :focus-visible のときだけ遅延なし（マウスクリックだけのフォーカスでは出さない）' '#p0 \.tip-wrap button:focus-visible\+\.tip\{opacity:1;transition:opacity var\(--motion-fade-in\) var\(--ease-out\)\}' "$prev"
 notchk 'tokens-preview: #76 P0 の Tooltip を :focus-within で出さない' '#p0 \.tip-wrap:focus-within' "$prev"
-notchk 'tokens-preview: #76 P0 の .tip の基底規則に transition-delay を置かない（戻る向きに遅延が掛かる）' '#p0 \.tip\{[^}]*transition-delay' "$prev"
-chk 'tokens-preview: #76 reduced-motion の P0 .tip は 100ms linear のまま' '^#p0 \.tip\{transition:opacity 100ms linear\}' "$prev"
+notchk 'tokens-preview: #38 P0 の .tip の基底規則に transition を置かない（退出はすぐ消す）' '#p0 \.tip\{[^}]*transition' "$prev"
+chk 'tokens-preview: #76 reduced-motion の P0 Tooltip の出現は 100ms linear' '^#p0 \.tip-wrap:hover \.tip,#p0 \.tip-wrap button:focus-visible\+\.tip\{transition-duration:100ms;transition-timing-function:linear\}' "$prev"
 chk 'tokens-preview: #76 P0 の Tooltip「Inverse」のボタンは aria-describedby で .tip を指す' 'aria-describedby="p0-tip1">Inverse</button><span class="tip" id="p0-tip1" role="tooltip">' "$prev"
 chk 'tokens-preview: #76 P0 の Tooltip「Surface」のボタンは aria-describedby で .tip を指す' 'aria-describedby="p0-tip2">Surface</button><span class="tip alt" id="p0-tip2" role="tooltip">' "$prev"
 chk 'tokens-preview: モバイルナビは Esc で閉じる' "e\.key==='Escape'\)\{e\.preventDefault\(\);closeM\(\)" "$prev"
@@ -253,7 +253,7 @@ insec    '#proposals: タブ（40・--s-3・下線 2px --accent・非選択 mute
 insec    '#proposals: --bp-* と JS 定数 BP_SM の対応表'      proposals '<code>BP_SM</code>.*<code>BP_XL</code>'
 insec    '#proposals: トグル pressed は accent-soft 地＋ink'  proposals 'aria-pressed="true"</code> で <code>--accent-soft</code> 地＋<code>--ink</code> 文字'
 insec    '#proposals: 主ボタンのホバーは accent を bone へ 15%' proposals 'color-mix\(in srgb, var\(--accent\) 85%, var\(--bone\)\)'
-insec    '#proposals: スイッチ OFF のつまみ・枠 mute 案は見本で確認' proposals 'スイッチ OFF のつまみ.*surface.*枠を <code>--mute</code> にする案'
+insec    '#proposals: スイッチ OFF のつまみは surface・トラックの枠は --mute（3:1）' proposals 'スイッチ OFF のつまみ.*surface.*枠は <code>--mute</code> にして'
 insec    '#proposals: ドロップダウンのリングは :focus-visible のときだけ 2px・offset 2' proposals ':focus-visible</code> のときだけ 2px <code>--focus</code>・offset 2'
 insec    '#proposals: メニュー・ナビ項目の角丸 --r-sm'       proposals 'メニュー・ナビ項目の角丸は <code>--r-sm</code>'
 insec    '#proposals: ショートカット表記は Mono・xs・mute（強調行は mute-on-soft）' proposals 'Mono・xs・<code>--mute</code>（強調行では <code>--mute-on-soft</code>）'
